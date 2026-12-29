@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Creator: حمزة عمر إدريس -->
+  <meta name="author" content="حمزة عمر إدريس" />
   <title>عَوْن — تطبيق المسلم دون إنترنت</title>
   <style>
     :root {
@@ -164,7 +166,7 @@
       background: var(--surface);
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(6, 1fr);
       padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
       z-index: 40;
       box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.04);
@@ -172,9 +174,9 @@
 
     .bottom-nav .nav-btn {
       flex-direction: column;
-      gap: 3px;
-      padding: 7px 4px;
-      font-size: 0.72rem;
+      gap: 2px;
+      padding: 6px 2px;
+      font-size: 0.65rem;
       border-radius: 10px;
       justify-content: center;
     }
@@ -663,6 +665,110 @@
       margin-top: 12px;
     }
 
+    /* Mini Wisdom Grid */
+    .wisdom-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (min-width: 760px) {
+      .wisdom-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .wisdom-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: var(--shadow);
+    }
+    .wisdom-card.tone-gold {
+      background: linear-gradient(135deg, #FBF8F1 0%, #F3ECDD 100%);
+      border-color: #E5D9BE;
+    }
+    .wisdom-card.tone-green {
+      background: linear-gradient(135deg, #F2F8F5 0%, #E7F1EC 100%);
+      border-color: #C7DDD3;
+    }
+    .wisdom-text {
+      font-size: 0.91rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+      line-height: 1.6;
+    }
+    .wisdom-src {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Schedule Timeline */
+    .sched-row {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #FCFBF8;
+    }
+    .sched-time {
+      font-weight: 800;
+      font-size: 0.84rem;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 5px 9px;
+      border-radius: 8px;
+      white-space: nowrap;
+      direction: ltr;
+    }
+    .sched-body {
+      flex: 1;
+    }
+    .sched-title {
+      font-weight: 800;
+      font-size: 0.92rem;
+      margin: 0;
+    }
+    .sched-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin: 2px 0 0;
+    }
+
+    /* Adhkar Reader Card */
+    .dhikr-card {
+      border: 1px solid var(--border);
+      background: #FCFBF8;
+      border-radius: 12px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .dhikr-card.done {
+      background: var(--success-soft);
+      border-color: #B7DEC5;
+    }
+    .dhikr-text {
+      font-size: 0.95rem;
+      font-weight: 600;
+      line-height: 1.75;
+      margin: 0;
+    }
+    .dhikr-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     /* Daily Benefit Card */
     .daily-card {
       background: linear-gradient(135deg, #FBF8F1 0%, #F2ECDF 100%);
@@ -855,8 +961,10 @@
       <div class="topbar-inner">
         <div class="brand">
           <div class="brand-mark" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 3l2.2 4.8 5.3.6-3.9 3.6 1 5.2L12 14.7 7.4 17.2l1-5.2L4.5 8.4l5.3-.6L12 3z"/>
+            <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="7" y="7" width="18" height="18" rx="3" stroke="#F7E6BF" stroke-width="2" />
+              <rect x="7" y="7" width="18" height="18" rx="3" transform="rotate(45 16 16)" stroke="#F7E6BF" stroke-width="2" />
+              <circle cx="16" cy="16" r="4.2" fill="#F7E6BF" />
             </svg>
           </div>
           <div>
@@ -869,6 +977,7 @@
           <button class="nav-btn active" data-view="home">الرئيسية</button>
           <button class="nav-btn" data-view="quran">التحفيظ</button>
           <button class="nav-btn" data-view="vault">الأمانات والوصية</button>
+          <button class="nav-btn" data-view="schedule">الجدول العلمي</button>
           <button class="nav-btn" data-view="guide">دليل المواقف</button>
           <button class="nav-btn" data-view="reminders">التذكيرات</button>
         </nav>
@@ -889,16 +998,36 @@
           <p class="hero-desc">تطبيق واحد خفيف يعمل بالكامل دون إنترنت، ويحفظ بياناتك محلياً على جهازك فقط دون إعلانات أو حسابات.</p>
         </div>
 
-        <div class="daily-card" id="daily-benefit-card">
-          <div class="daily-top">
-            <span class="badge badge-gold" id="daily-tag">فقرة اليوم</span>
-            <button type="button" class="btn btn-outline btn-sm" id="btn-next-daily">فقرة أخرى</button>
+        <div class="wisdom-grid">
+          <div class="wisdom-card tone-gold">
+            <div class="daily-top">
+              <span class="badge badge-gold" id="daily-tag">فقرة اليوم</span>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-next-daily">تبديل</button>
+            </div>
+            <p class="wisdom-text" id="daily-text"></p>
+            <p class="wisdom-src" id="daily-action"></p>
           </div>
-          <p class="daily-body" id="daily-text"></p>
-          <p class="daily-action" id="daily-action"></p>
+
+          <div class="wisdom-card tone-green">
+            <div class="daily-top">
+              <span class="badge badge-green">حديث اليوم</span>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-next-hadith">تبديل</button>
+            </div>
+            <p class="wisdom-text" id="hadith-text"></p>
+            <p class="wisdom-src" id="hadith-src"></p>
+          </div>
+
+          <div class="wisdom-card">
+            <div class="daily-top">
+              <span class="badge">نصيحة من عالم</span>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-next-scholar">تبديل</button>
+            </div>
+            <p class="wisdom-text" id="scholar-text"></p>
+            <p class="wisdom-src" id="scholar-src"></p>
+          </div>
         </div>
 
-        <div class="grid-3">
+        <div class="grid-2">
           <button class="card module-card" data-jump="quran">
             <div class="module-head">
               <div class="module-icon icon-green">
@@ -928,6 +1057,24 @@
             <div>
               <h2 class="card-title">صندوق الأمانات والوصية</h2>
               <p class="card-sub">خزنة محلية مشفّرة لتوثيق الوصية الشرعية والديون والأمانات وجهات الاتصال الموثوقة مع طباعة مرتّبة.</p>
+            </div>
+          </button>
+
+          <button class="card module-card" data-jump="schedule">
+            <div class="module-head">
+              <div class="module-icon icon-green">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2"/>
+                  <line x1="16" y1="2" x2="16" y2="6"/>
+                  <line x1="8" y1="2" x2="8" y2="6"/>
+                  <line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+              </div>
+              <span class="badge badge-green">فقرة علمية + جدول</span>
+            </div>
+            <div>
+              <h2 class="card-title">منظّم يوم الطالب والعامل</h2>
+              <p class="card-sub">أدخل ساعات عملك ووقتك المتاح ليصمّم لك جدولاً عملياً يجمع بين القرآن وطلب العلم والعمل والراحة.</p>
             </div>
           </button>
 
@@ -1359,6 +1506,74 @@
           </div>
         </div>
       </section>
+      <!-- VIEW 6: SCIENTIFIC TIP & SCHEDULE GENERATOR -->
+      <section id="view-schedule" class="view">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">الفقرة العلمية ومنظّم اليوم</h1>
+            <p class="section-sub">نظّم ساعاتك بواقعية حسب عملك ووقتك المتاح، على مبدأ «قليل دائم خير من كثير منقطع».</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 14px; background: linear-gradient(135deg, #FBF8F1 0%, #F4EFE3 100%); border-color:#E5D9BE;">
+          <div class="daily-top" style="margin-bottom: 6px;">
+            <span class="badge badge-gold">فائدة علمية في تنظيم الوقت</span>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-next-scitip">فائدة أخرى</button>
+          </div>
+          <p class="wisdom-text" id="scitip-text"></p>
+          <p class="wisdom-src" id="scitip-apply" style="margin-top:4px;"></p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h2 class="card-title" style="margin-bottom: 12px;">أدخل بيانات يومك</h2>
+            <form id="schedule-form" class="form-grid">
+              <div class="field">
+                <label for="sc-role">وضعك اليومي</label>
+                <select id="sc-role">
+                  <option value="student_work">طالب ويعمل في نفس الوقت</option>
+                  <option value="student">طالب متفرغ للدراسة</option>
+                  <option value="worker">موظف أو صاحب عمل</option>
+                </select>
+              </div>
+              <div class="form-grid cols-2">
+                <div class="field">
+                  <label for="sc-wake">وقت الاستيقاظ</label>
+                  <input type="time" id="sc-wake" value="05:00" required />
+                </div>
+                <div class="field">
+                  <label for="sc-sleep">وقت النوم</label>
+                  <input type="time" id="sc-sleep" value="22:30" required />
+                </div>
+              </div>
+              <div class="form-grid cols-2">
+                <div class="field">
+                  <label for="sc-work-start">بداية العمل / الدوام</label>
+                  <input type="time" id="sc-work-start" value="08:00" required />
+                </div>
+                <div class="field">
+                  <label for="sc-work-hours">ساعات العمل / الدوام</label>
+                  <input type="number" id="sc-work-hours" min="0" max="14" value="6" required />
+                </div>
+              </div>
+              <div class="field">
+                <label for="sc-goal">هدفك العلمي الأساسي اليوم</label>
+                <input type="text" id="sc-goal" placeholder="مثال: مراجعة جزء + درس رياضيات أو لغة" value="حفظ ومراجعة القرآن + مذاكرة مركّزة" />
+              </div>
+              <button type="submit" class="btn btn-primary">أنشئ جدولي اليومي المنظّم</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="section-header" style="margin-bottom: 10px;">
+              <h2 class="card-title">جدولك المقترح</h2>
+              <span class="badge badge-green" id="sc-free-badge">—</span>
+            </div>
+            <div id="schedule-output" class="list-stack"></div>
+          </div>
+        </div>
+      </section>
+
       <!-- VIEW 5: REMINDERS -->
       <section id="view-reminders" class="view">
         <div class="section-header">
@@ -1367,12 +1582,13 @@
             <p class="section-sub">نظّم تنبيهاتك لورد القرآن، وتفقّد الديون والأمانات، وأعمال الخير اليومية.</p>
           </div>
           <div class="btn-row">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-sync-native">تفعيل وجدولة التنبيهات</button>
             <button type="button" class="btn btn-soft btn-sm" id="btn-test-notif">اختبار إشعار الآن</button>
           </div>
         </div>
 
-        <div class="note-box" style="margin-top:0; margin-bottom:16px;">
-          <strong>ملاحظة تقنية:</strong> داخل المتصفح تعمل الإشعارات والتنبيهات الصوتية أثناء فتح التطبيق. أما وصول الإشعارات <strong>والهاتف مقفل تماماً</strong> فيتفعّل تلقائياً بعد تحويل هذا التطبيق إلى ملف أندرويد <code>APK</code> باستخدام إضافة التنبيهات المحلية.
+        <div class="note-box" id="native-notif-status" style="margin-top:0; margin-bottom:16px;">
+          <strong>حالة إشعارات الخلفية:</strong> جارٍ التحقق...
         </div>
 
         <div class="grid-2">
@@ -1398,6 +1614,7 @@
                   <label for="rem-repeat">التكرار</label>
                   <select id="rem-repeat">
                     <option value="يومي">يومي</option>
+                    <option value="كل ساعة">كل ساعة</option>
                     <option value="أسبوعي">أسبوعي</option>
                     <option value="شهري">شهري</option>
                   </select>
@@ -1415,6 +1632,33 @@
             <div id="reminders-list" class="list-stack"></div>
           </div>
         </div>
+
+        <!-- Local Audio Player for Adhan / Adhkar (100% Offline) -->
+        <div class="card" style="margin-top: 14px;">
+          <h2 class="card-title" style="margin-bottom: 6px;">صوت الأذان وأذكار الصباح والمساء (من جهازك)</h2>
+          <p class="card-sub" style="margin-bottom: 10px;">بما أن التطبيق يعمل دون إنترنت ولا يمكن جلب الصوت مباشرةً من يوتيوب، يمكنك اختيار أي ملف صوتي <code>MP3</code> محفوظ على هاتفك (أذان أو أذكار الصباح/المساء) لتشغيله هنا مباشرةً بلا إنترنت.</p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-gold btn-sm" id="btn-pick-audio">اختيار ملف صوتي من الهاتف</button>
+            <input type="file" id="local-audio-input" class="hidden-input" accept="audio/*" />
+            <span class="badge" id="local-audio-name">لم يُختر ملف بعد</span>
+          </div>
+          <audio id="local-audio-player" controls style="width:100%; margin-top:10px; display:none;"></audio>
+        </div>
+
+        <!-- Offline Morning / Evening Adhkar Reader -->
+        <div class="card" style="margin-top: 14px;">
+          <div class="section-header" style="margin-bottom: 10px;">
+            <div>
+              <h2 class="card-title">قارئ أذكار الصباح والمساء (مكتوبة بلا إنترنت)</h2>
+              <p class="section-sub">اضغط على الذكر للعدّ، وستُحفظ حالة الإتمام خلال جلستك.</p>
+            </div>
+            <div class="seg-tabs" style="margin-bottom:0;">
+              <button type="button" class="seg-btn active" data-dhikr-mode="morning">أذكار الصباح (07:00)</button>
+              <button type="button" class="seg-btn" data-dhikr-mode="evening">أذكار المساء (16:30)</button>
+            </div>
+          </div>
+          <div id="adhkar-list" class="list-stack"></div>
+        </div>
       </section>
     </main>
 
@@ -1431,6 +1675,10 @@
       <button class="nav-btn" data-view="vault">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
         <span>الأمانات</span>
+      </button>
+      <button class="nav-btn" data-view="schedule">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>الجدول</span>
       </button>
       <button class="nav-btn" data-view="guide">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
@@ -2510,14 +2758,23 @@
          ======================================================= */
       var REM_KEY = "awn_reminders_v1";
       var reminders = lsGet(REM_KEY, [
-        { id: "r-1", title: "ورد القرآن والمراجعة", time: "07:00", repeat: "يومي", enabled: true },
-        { id: "r-2", title: "تفقّد الديون والأمانات", time: "20:00", repeat: "شهري", enabled: true }
+        { id: "r-morning", title: "أذكار الصباح", time: "07:00", repeat: "يومي", enabled: true },
+        { id: "r-evening", title: "أذكار المساء", time: "16:30", repeat: "يومي", enabled: true },
+        { id: "r-salawat", title: "الصلاة على النبي ﷺ (اللهم صلِّ وسلّم على نبينا محمد)", time: "10:00", repeat: "كل ساعة", enabled: true },
+        { id: "r-quran", title: "ورد القرآن والمراجعة اليومية", time: "07:30", repeat: "يومي", enabled: true },
+        { id: "r-adhan-fajr", title: "تذكير بصلاة الفجر والأذان", time: "05:15", repeat: "يومي", enabled: false },
+        { id: "r-adhan-dhuhr", title: "تذكير بصلاة الظهر والأذان", time: "12:15", repeat: "يومي", enabled: false },
+        { id: "r-adhan-asr", title: "تذكير بصلاة العصر والأذان", time: "15:20", repeat: "يومي", enabled: false },
+        { id: "r-adhan-maghrib", title: "تذكير بصلاة المغرب والأذان", time: "17:45", repeat: "يومي", enabled: false },
+        { id: "r-adhan-isha", title: "تذكير بصلاة العشاء والأذان", time: "19:15", repeat: "يومي", enabled: false },
+        { id: "r-debts", title: "تفقّد الديون والأمانات", time: "20:00", repeat: "شهري", enabled: true }
       ]);
       var lastFiredMinute = "";
 
       function saveReminders() {
         lsSet(REM_KEY, reminders);
         renderReminders();
+        syncNativeNotifications(false);
       }
 
       function renderReminders() {
@@ -2639,16 +2896,393 @@
         if (key === lastFiredMinute) return;
         var currentHHMM = hh + ":" + mm;
         reminders.forEach(function (r) {
-          if (r.enabled && r.time === currentHHMM) {
+          var targetMM = (r.time || "00:00").split(":")[1] || "00";
+          var matchHourly = (r.repeat === "كل ساعة" && mm === targetMM);
+          if (r.enabled && (r.time === currentHHMM || matchHourly)) {
             lastFiredMinute = key;
             fireNotification(r.title, "حان موعد التذكير (" + r.repeat + ")");
           }
         });
       }, 20000);
 
+      /* =======================================================
+         HADITH, SCHOLAR ADVICE & SCIENTIFIC TIPS
+         ======================================================= */
+      var HADITH_ITEMS = [
+        { text: "«واللهُ في عَونِ العَبدِ ما كانَ العَبدُ في عَونِ أخيه»", src: "رواه مسلم" },
+        { text: "«خَيْرُكُمْ مَنْ تَعَلَّمَ القُرْآنَ وَعَلَّمَهُ»", src: "رواه البخاري" },
+        { text: "«أَحَبُّ الأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ»", src: "متفق عليه" },
+        { text: "«مَن صَلَّى عَلَيَّ واحِدةً صَلَّى اللَّهُ عليه عَشْرًا»", src: "رواه مسلم" },
+        { text: "«تَبَسُّمُكَ في وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ»", src: "رواه الترمذي" },
+        { text: "«مَن نَفَّسَ عَن مُؤْمِنٍ كُرْبَةً مِن كُرَبِ الدُّنْيَا، نَفَّسَ اللَّهُ عَنْهُ كُرْبَةً مِن كُرَبِ يَوْمِ القِيَامَةِ»", src: "رواه مسلم" }
+      ];
+      var hadithIndex = new Date().getDate() % HADITH_ITEMS.length;
+      function renderHadith() {
+        var h = HADITH_ITEMS[hadithIndex];
+        document.getElementById("hadith-text").textContent = h.text;
+        document.getElementById("hadith-src").textContent = h.src;
+      }
+      document.getElementById("btn-next-hadith").addEventListener("click", function () {
+        hadithIndex = (hadithIndex + 1) % HADITH_ITEMS.length;
+        renderHadith();
+      });
+
+      var SCHOLAR_ITEMS = [
+        { text: "«الوقت هو الحياة، ومَن ضيّع وقته فقد ضيّع حظّه من الخير والعلم.»", src: "نصيحة تربوية متداولة بين أهل العلم" },
+        { text: "«لا يُنال العلم براحة الجسم؛ بل بالصبر والتكرار وتدوين الفوائد.»", src: "من وصايا علماء السلف" },
+        { text: "«إذا أردت بركة يومك، فابدأه بالذكر والقرآن قبل أن تزحمك أخبار الدنيا.»", src: "نصيحة علمية عملية" },
+        { text: "«العبرة ليست بكثرة الكتب والمحفوظات، بل بما استقرّ في القلب وظهر في العمل.»", src: "توجيه من أهل التربية" },
+        { text: "«احذر التسويف؛ فاليوم الذي تؤجّله قد يأخذه عنك شغل لم تحسب له حساباً.»", src: "موعظة نافعة لطالب العلم" }
+      ];
+      var scholarIndex = new Date().getDate() % SCHOLAR_ITEMS.length;
+      function renderScholar() {
+        var sc = SCHOLAR_ITEMS[scholarIndex];
+        document.getElementById("scholar-text").textContent = sc.text;
+        document.getElementById("scholar-src").textContent = sc.src;
+      }
+      document.getElementById("btn-next-scholar").addEventListener("click", function () {
+        scholarIndex = (scholarIndex + 1) % SCHOLAR_ITEMS.length;
+        renderScholar();
+      });
+
+      var SCITIPS = [
+        { text: "قاعدة التركيز (45 / 10): ذاكر أو اقرأ 45 دقيقة بتركيز كامل بعيداً عن الهاتف، ثم خذ 10 دقائق راحة قصيرة.", apply: "التطبيق: جلسة واحدة مركّزة أفضل من ثلاث ساعات متقطعة." },
+        { text: "المراجعة المتباعدة: أعد قراءة المعلومة أو الحفظ بعد يوم، ثم بعد 3 أيام، ثم بعد أسبوع لتثبيته في الذاكرة الطويلة.", apply: "التطبيق: خصّص 15 دقيقة يومياً لمراجعة القديم قبل الجديد." },
+        { text: "البركة في البكور: الساعة الأولى بعد الفجر هي الأعلى صفاءً للحفظ والفهم وحل المسائل الصعبة.", apply: "التطبيق: اجعل أهم مهمة علمية في أول الصباح دائماً." },
+        { text: "الواقعية في الجدول: لا تملأ كل دقيقة في يومك؛ اترك دائماً 30 دقيقة مرنة للطوارئ حتى لا ينهار الجدول.", apply: "التطبيق: جدول بسيط تلتزم به 5 أيام خير من جدول مثالي يُترك بعد يوم." }
+      ];
+      var scitipIndex = 0;
+      function renderSciTip() {
+        var t = SCITIPS[scitipIndex];
+        document.getElementById("scitip-text").textContent = t.text;
+        document.getElementById("scitip-apply").textContent = t.apply;
+      }
+      document.getElementById("btn-next-scitip").addEventListener("click", function () {
+        scitipIndex = (scitipIndex + 1) % SCITIPS.length;
+        renderSciTip();
+      });
+
+      /* =======================================================
+         STUDY / DAILY SCHEDULE GENERATOR
+         ======================================================= */
+      var SCHED_KEY = "awn_schedule_v1";
+      function toMin(hhmm) {
+        var p = (hhmm || "00:00").split(":");
+        return (Number(p[0]) || 0) * 60 + (Number(p[1]) || 0);
+      }
+      function fmtMin(m) {
+        var mm = ((m % 1440) + 1440) % 1440;
+        var h = Math.floor(mm / 60);
+        var min = mm % 60;
+        return String(h).padStart(2, "0") + ":" + String(min).padStart(2, "0");
+      }
+
+      function buildSchedule(cfg) {
+        var wake = toMin(cfg.wake);
+        var sleep = toMin(cfg.sleep);
+        if (sleep <= wake) sleep += 1440;
+        var wStart = toMin(cfg.workStart);
+        if (wStart < wake) wStart += 1440;
+        var wEnd = wStart + Math.max(0, Number(cfg.workHours) || 0) * 60;
+        var blocks = [];
+
+        blocks.push({ time: fmtMin(wake) + " – " + fmtMin(wake + 45), title: "الصلاة وورد القرآن وأذكار الصباح", note: "بداية هادئة ليومك — أفضل وقت للحفظ والتدبّر." });
+        if (wStart > wake + 60) {
+          blocks.push({ time: fmtMin(wake + 60) + " – " + fmtMin(Math.min(wStart - 15, wake + 150)), title: "جلسة علمية مركّزة (قبل الدوام)", note: cfg.goal || "أهم مهمة دراسة أو قراءة" });
+        }
+        if (Number(cfg.workHours) > 0) {
+          blocks.push({ time: fmtMin(wStart) + " – " + fmtMin(wEnd), title: cfg.role === "student" ? "وقت الدراسة / المحاضرات" : "وقت العمل والسعي للرزق", note: "حافظ على الصلاة في وقتها وأداء الأمانة." });
+        }
+        var afterWork = Math.max(wEnd, wake + 120);
+        blocks.push({ time: fmtMin(afterWork) + " – " + fmtMin(afterWork + 60), title: "غداء وراحة واستعادة نشاط", note: "الراحة المنظمة تحفظ تركيزك لبقية اليوم." });
+        if (afterWork + 90 < sleep - 90) {
+          blocks.push({ time: fmtMin(afterWork + 60) + " – " + fmtMin(afterWork + 90), title: "أذكار المساء (حول 16:30)", note: "استحضار القلب والمداومة على الذكر." });
+          blocks.push({ time: fmtMin(afterWork + 90) + " – " + fmtMin(Math.min(afterWork + 180, sleep - 60)), title: "مراجعة القليل الدائم + تعلم مهارة", note: "45 دقيقة تركيز + 10 دقائق راحة." });
+        }
+        blocks.push({ time: fmtMin(sleep - 60) + " – " + fmtMin(sleep), title: "مراجعة سريعة + صلة رحم + أذكار النوم", note: "جهّز مهمة الغد قبل النوم ونَم مبكراً." });
+
+        var totalAwakeHrs = ((sleep - wake) / 60).toFixed(1);
+        var freeHrs = Math.max(0, ((sleep - wake) / 60) - (Number(cfg.workHours) || 0) - 2).toFixed(1);
+        return { blocks: blocks, freeHrs: freeHrs, totalAwakeHrs: totalAwakeHrs };
+      }
+
+      function renderSchedule(cfg) {
+        var out = buildSchedule(cfg);
+        document.getElementById("sc-free-badge").textContent = "المتاح تقريباً: " + out.freeHrs + " ساعة";
+        document.getElementById("schedule-output").innerHTML = out.blocks.map(function (b) {
+          return (
+            '<div class="sched-row">' +
+              '<span class="sched-time">' + esc(b.time) + '</span>' +
+              '<div class="sched-body">' +
+                '<p class="sched-title">' + esc(b.title) + '</p>' +
+                '<p class="sched-note">' + esc(b.note) + '</p>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join("");
+      }
+
+      var savedSched = lsGet(SCHED_KEY, {
+        role: "student_work", wake: "05:00", sleep: "22:30", workStart: "08:00", workHours: 6, goal: "حفظ ومراجعة القرآن + مذاكرة مركّزة"
+      });
+      document.getElementById("sc-role").value = savedSched.role;
+      document.getElementById("sc-wake").value = savedSched.wake;
+      document.getElementById("sc-sleep").value = savedSched.sleep;
+      document.getElementById("sc-work-start").value = savedSched.workStart;
+      document.getElementById("sc-work-hours").value = savedSched.workHours;
+      document.getElementById("sc-goal").value = savedSched.goal;
+
+      document.getElementById("schedule-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        savedSched = {
+          role: document.getElementById("sc-role").value,
+          wake: document.getElementById("sc-wake").value,
+          sleep: document.getElementById("sc-sleep").value,
+          workStart: document.getElementById("sc-work-start").value,
+          workHours: Number(document.getElementById("sc-work-hours").value) || 0,
+          goal: document.getElementById("sc-goal").value.trim()
+        };
+        lsSet(SCHED_KEY, savedSched);
+        renderSchedule(savedSched);
+        showToast("تم إنشاء جدولك اليومي وحفظه");
+      });
+
+      /* =======================================================
+         LOCAL AUDIO PLAYER (OFFLINE MP3)
+         ======================================================= */
+      var audioUrl = null;
+      document.getElementById("btn-pick-audio").addEventListener("click", function () {
+        document.getElementById("local-audio-input").click();
+      });
+      document.getElementById("local-audio-input").addEventListener("change", function (e) {
+        var file = e.target.files[0];
+        if (!file) return;
+        if (audioUrl) URL.revokeObjectURL(audioUrl);
+        audioUrl = URL.createObjectURL(file);
+        var player = document.getElementById("local-audio-player");
+        player.src = audioUrl;
+        player.style.display = "block";
+        document.getElementById("local-audio-name").textContent = file.name;
+        showToast("تم تحميل الملف الصوتي — جاهز للتشغيل بلا إنترنت");
+      });
+
+      /* =======================================================
+         OFFLINE ADHKAR READER WITH COUNTERS
+         ======================================================= */
+      var ADHKAR = {
+        morning: [
+          { id: "m1", text: "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.", count: 1 },
+          { id: "m2", text: "اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ.", count: 1 },
+          { id: "m3", text: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.", count: 100 },
+          { id: "m4", text: "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ.", count: 3 },
+          { id: "m5", text: "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ.", count: 3 },
+          { id: "m6", text: "حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ.", count: 7 },
+          { id: "m7", text: "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ.", count: 10 }
+        ],
+        evening: [
+          { id: "e1", text: "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.", count: 1 },
+          { id: "e2", text: "اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ.", count: 1 },
+          { id: "e3", text: "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ.", count: 3 },
+          { id: "e4", text: "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ.", count: 3 },
+          { id: "e5", text: "رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا.", count: 3 },
+          { id: "e6", text: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.", count: 100 },
+          { id: "e7", text: "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ.", count: 10 }
+        ]
+      };
+      var dhikrMode = "morning";
+      var dhikrProgress = {};
+
+      function renderAdhkar() {
+        var items = ADHKAR[dhikrMode] || [];
+        document.getElementById("adhkar-list").innerHTML = items.map(function (d) {
+          var left = (dhikrProgress[d.id] !== undefined) ? dhikrProgress[d.id] : d.count;
+          var done = left <= 0;
+          return (
+            '<div class="dhikr-card' + (done ? ' done' : '') + '">' +
+              '<p class="dhikr-text">' + esc(d.text) + '</p>' +
+              '<div class="dhikr-foot">' +
+                '<span class="badge ' + (done ? 'badge-green' : 'badge-gold') + '">' + (done ? 'تم ✓' : 'المتبقي: ' + left + ' من ' + d.count) + '</span>' +
+                '<div class="btn-row">' +
+                  '<button type="button" class="btn btn-primary btn-sm" data-dhikr-tap="' + esc(d.id) + '" data-dhikr-max="' + d.count + '">' + (done ? 'أتممت' : 'تسبيح / عدّ') + '</button>' +
+                  '<button type="button" class="btn btn-outline btn-sm" data-dhikr-reset="' + esc(d.id) + '" data-dhikr-max="' + d.count + '">إعادة</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join("");
+      }
+
+      document.querySelectorAll("[data-dhikr-mode]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          dhikrMode = btn.getAttribute("data-dhikr-mode");
+          document.querySelectorAll("[data-dhikr-mode]").forEach(function (b) {
+            b.classList.toggle("active", b === btn);
+          });
+          renderAdhkar();
+        });
+      });
+
+      document.getElementById("adhkar-list").addEventListener("click", function (e) {
+        var tapId = e.target.getAttribute("data-dhikr-tap");
+        var resId = e.target.getAttribute("data-dhikr-reset");
+        if (tapId) {
+          var max = Number(e.target.getAttribute("data-dhikr-max")) || 1;
+          var cur = (dhikrProgress[tapId] !== undefined) ? dhikrProgress[tapId] : max;
+          if (cur > 0) dhikrProgress[tapId] = cur - 1;
+          renderAdhkar();
+        } else if (resId) {
+          dhikrProgress[resId] = Number(e.target.getAttribute("data-dhikr-max")) || 1;
+          renderAdhkar();
+        }
+      });
+
+      /* =======================================================
+         CAPACITOR NATIVE LOCAL NOTIFICATIONS BRIDGE (ANDROID)
+         ======================================================= */
+      function getLocalNotifPlugin() {
+        try {
+          if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications) {
+            return window.Capacitor.Plugins.LocalNotifications;
+          }
+        } catch (e) {}
+        return null;
+      }
+
+      function updateNativeStatusBox(msg, isNative) {
+        var el = document.getElementById("native-notif-status");
+        if (!el) return;
+        el.innerHTML = msg;
+        if (isNative) {
+          el.style.background = "#E8F5ED";
+          el.style.borderColor = "#B7DEC5";
+          el.style.color = "#1B5E4B";
+        }
+      }
+
+      function numericIdFromString(str, fallbackIdx) {
+        var h = 0;
+        var s = String(str || fallbackIdx);
+        for (var i = 0; i < s.length; i++) {
+          h = ((h << 5) - h) + s.charCodeAt(i);
+          h |= 0;
+        }
+        var n = Math.abs(h) % 900000;
+        return n + 100 + fallbackIdx;
+      }
+
+      async function syncNativeNotifications(verbose) {
+        var plugin = getLocalNotifPlugin();
+        if (!plugin) {
+          updateNativeStatusBox(
+            "<strong>وضع المعاينة / المتصفح:</strong> التذكيرات تعمل هنا أثناء فتح التطبيق. بعد تثبيت التطبيق كملف <code>APK</code> على أندرويد، ستتفعّل جدولة التنبيهات في الخلفية والهاتف مقفل تلقائياً.",
+            false
+          );
+          if (verbose) showToast("أنت في وضع المتصفح — الإشعارات بالخلفية تتفعل داخل APK أندرويد");
+          return;
+        }
+        try {
+          var perm = await plugin.requestPermissions();
+          if (perm && perm.display && perm.display !== "granted") {
+            updateNativeStatusBox(
+              "<strong>الإذن غير مفعّل:</strong> يرجى السماح بالإشعارات للتطبيق من إعدادات أندرويد ثم الضغط على «تفعيل وجدولة التنبيهات».",
+              false
+            );
+            if (verbose) showToast("يرجى السماح بالإشعارات أولاً");
+            return;
+          }
+          if (plugin.createChannel) {
+            try {
+              await plugin.createChannel({
+                id: "awn_reminders",
+                name: "تذكيرات تطبيق عَوْن",
+                description: "أذكار الصباح والمساء والأذان والصلاة على النبي والأوراد",
+                importance: 5,
+                visibility: 1,
+                vibration: true,
+                lights: true
+              });
+            } catch (ce) {}
+          }
+          try {
+            var pending = await plugin.getPending();
+            if (pending && pending.notifications && pending.notifications.length) {
+              await plugin.cancel({ notifications: pending.notifications });
+            }
+          } catch (pe) {}
+
+          var active = reminders.filter(function (r) { return r.enabled; });
+          var toSchedule = active.map(function (r, idx) {
+            var parts = (r.time || "08:00").split(":");
+            var hh = Number(parts[0]) || 0;
+            var mm = Number(parts[1]) || 0;
+            var sched;
+            if (r.repeat === "كل ساعة") {
+              sched = {
+                every: "hour",
+                repeats: true,
+                allowWhileIdle: true
+              };
+            } else if (r.repeat === "أسبوعي") {
+              sched = {
+                on: { weekday: 6, hour: hh, minute: mm },
+                repeats: true,
+                allowWhileIdle: true
+              };
+            } else if (r.repeat === "شهري") {
+              sched = {
+                on: { day: 1, hour: hh, minute: mm },
+                repeats: true,
+                allowWhileIdle: true
+              };
+            } else {
+              sched = {
+                on: { hour: hh, minute: mm },
+                repeats: true,
+                allowWhileIdle: true
+              };
+            }
+            return {
+              id: numericIdFromString(r.id, idx),
+              title: r.title,
+              body: "تذكير من تطبيق عَوْن (" + r.repeat + ")",
+              channelId: "awn_reminders",
+              schedule: sched
+            };
+          });
+
+          if (toSchedule.length) {
+            await plugin.schedule({ notifications: toSchedule });
+          }
+          updateNativeStatusBox(
+            "<strong>إشعارات الخلفية مفعّلة ✓:</strong> تمت جدولة <strong>" + toSchedule.length + "</strong> تذكيراً لتعمل في أوقاتها تلقائياً حتى والهاتف مقفل ودون إنترنت.",
+            true
+          );
+          if (verbose) showToast("تمت جدولة " + toSchedule.length + " تذكيراً على الهاتف");
+        } catch (err) {
+          updateNativeStatusBox(
+            "<strong>تعذرت الجدولة التلقائية:</strong> تأكد من منح إذن الإشعارات والمنبهات الدقيقة للتطبيق في إعدادات الهاتف.",
+            false
+          );
+          if (verbose) showToast("تعذرت جدولة الإشعارات");
+        }
+      }
+
+      document.getElementById("btn-sync-native").addEventListener("click", function () {
+        syncNativeNotifications(true);
+      });
+
+      /* Hidden Creator Info */
+      var _appMeta = { author: "حمزة عمر إدريس", version: "2.0.0" };
+
       /* -------- Initial Render -------- */
       renderDaily();
+      renderHadith();
+      renderScholar();
+      renderSciTip();
+      renderSchedule(savedSched);
+      renderAdhkar();
       renderReminders();
+      syncNativeNotifications(false);
       renderQuran();
       refreshLockUI();
     })();
