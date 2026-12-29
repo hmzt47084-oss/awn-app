@@ -1,0 +1,2657 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عَوْن — تطبيق المسلم دون إنترنت</title>
+  <style>
+    :root {
+      --bg: #F6F4EE;
+      --surface: #FFFFFF;
+      --surface-soft: #EFECE3;
+      --primary: #1B5E4B;
+      --primary-hover: #144A3B;
+      --primary-soft: #E6F0EC;
+      --accent: #B48636;
+      --accent-soft: #F7EFE0;
+      --text: #1F2623;
+      --muted: #5C6862;
+      --border: #E0DBD0;
+      --danger: #B43C3C;
+      --danger-soft: #FBECEC;
+      --success: #217346;
+      --success-soft: #E8F5ED;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 4px 18px rgba(27, 42, 36, 0.06);
+      --font: "Tajawal", "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 84px;
+    }
+
+    /* Top Header */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), #247860);
+      color: #FFF;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 3px 10px rgba(27, 94, 75, 0.22);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .offline-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .offline-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    /* Desktop Top Tabs */
+    .desktop-nav {
+      display: none;
+      gap: 6px;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: 12px;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background 0.18s ease, color 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .nav-btn:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    .nav-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Bottom Mobile Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+      z-index: 40;
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.04);
+    }
+
+    .bottom-nav .nav-btn {
+      flex-direction: column;
+      gap: 3px;
+      padding: 7px 4px;
+      font-size: 0.72rem;
+      border-radius: 10px;
+      justify-content: center;
+    }
+
+    .bottom-nav .nav-btn.active {
+      background: var(--primary-soft);
+      box-shadow: none;
+    }
+
+    /* Main Container */
+    .main {
+      max-width: 980px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 16px 28px;
+      flex: 1;
+    }
+
+    .view {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Typography */
+    .hero-card {
+      background: linear-gradient(135deg, #1B5E4B 0%, #16483A 100%);
+      color: #FFFFFF;
+      border-radius: 20px;
+      padding: 24px 20px;
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(27, 94, 75, 0.18);
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      border: 24px solid rgba(255, 255, 255, 0.06);
+      top: -60px;
+      left: -50px;
+      pointer-events: none;
+    }
+
+    .hero-hadith {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin: 0 0 6px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-desc {
+      margin: 0;
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.86);
+      position: relative;
+      z-index: 1;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .module-card {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+      text-align: right;
+      width: 100%;
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .module-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    .module-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .module-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .icon-green { background: var(--primary-soft); color: var(--primary); }
+    .icon-gold { background: var(--accent-soft); color: var(--accent); }
+    .icon-slate { background: #E9EEF0; color: #2F5361; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--muted);
+    }
+
+    .badge-green { background: var(--success-soft); color: var(--success); }
+    .badge-gold { background: var(--accent-soft); color: var(--accent); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin: 0 0 4px;
+      color: var(--text);
+    }
+
+    .card-sub {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin: 0;
+      color: var(--primary);
+    }
+
+    .section-sub {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin: 2px 0 0;
+    }
+
+    /* Segmented Tabs */
+    .seg-tabs {
+      display: inline-flex;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--text);
+      background: #FCFBF8;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(27, 94, 75, 0.12);
+      background: #FFF;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 92px;
+    }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 10px 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFF;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-gold {
+      background: var(--accent);
+      color: #FFF;
+    }
+    .btn-gold:hover { background: #9B722A; }
+
+    .btn-soft {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .btn-soft:hover { background: #D7E8E1; }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { background: var(--surface-soft); }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+    .btn-danger:hover { background: #F6D8D8; }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* List Items */
+    .list-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .item-row {
+      border: 1px solid var(--border);
+      background: #FCFBF8;
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .item-main {
+      flex: 1;
+      min-width: 190px;
+    }
+
+    .item-title {
+      font-weight: 800;
+      font-size: 0.96rem;
+      margin: 0 0 2px;
+    }
+
+    .item-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .code-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      direction: ltr;
+      text-align: left;
+      font-size: 0.78rem;
+      background: #1C2622;
+      color: #DDF3EA;
+      border-radius: 10px;
+      padding: 12px;
+      word-break: break-all;
+      max-height: 150px;
+      overflow-y: auto;
+      margin-top: 10px;
+    }
+
+    /* Stats Strip */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Lock Screen */
+    .lock-panel {
+      max-width: 420px;
+      margin: 24px auto;
+      text-align: center;
+    }
+
+    .lock-icon {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 12px;
+      border-radius: 18px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+    }
+
+    /* Decision Tree */
+    .progress-dots {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--border);
+      transition: all 0.2s ease;
+    }
+
+    .dot.active {
+      width: 24px;
+      background: var(--primary);
+    }
+
+    .dot.done {
+      background: var(--accent);
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: right;
+      background: #FCFBF8;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .option-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .result-box {
+      background: var(--primary-soft);
+      border: 1px solid #C2DBD1;
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .result-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 0 0 8px;
+    }
+
+    .note-box {
+      background: var(--accent-soft);
+      border: 1px solid #E9D6B0;
+      color: #6B4D18;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      margin-top: 12px;
+    }
+
+    /* Daily Benefit Card */
+    .daily-card {
+      background: linear-gradient(135deg, #FBF8F1 0%, #F2ECDF 100%);
+      border: 1px solid #E5D9BE;
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .daily-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .daily-body {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+    }
+    .daily-action {
+      font-size: 0.84rem;
+      color: #6B4D18;
+      margin: 0;
+    }
+
+    /* Toggle Switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #CFCAC0;
+      border-radius: 999px;
+      transition: background-color 0.2s ease;
+    }
+    .slider::before {
+      content: "";
+      position: absolute;
+      height: 18px;
+      width: 18px;
+      right: 3px;
+      bottom: 3px;
+      background-color: #FFF;
+      border-radius: 50%;
+      transition: transform 0.2s ease;
+    }
+    .switch input:checked + .slider {
+      background-color: var(--primary);
+    }
+    .switch input:checked + .slider::before {
+      transform: translateX(-20px);
+    }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 24px 12px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Notice / Toast & Modal */
+    .toast {
+      position: fixed;
+      top: 70px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-14px);
+      background: #1E2925;
+      color: #FFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 28, 25, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 90;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 20px;
+      max-width: 400px;
+      width: 100%;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin: 0 0 8px;
+    }
+
+    .modal-text {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin: 0 0 16px;
+    }
+
+    .hidden-input {
+      display: none;
+    }
+
+    /* Responsive Desktop */
+    @media (min-width: 760px) {
+      .app-shell {
+        padding-bottom: 24px;
+      }
+      .bottom-nav {
+        display: none;
+      }
+      .desktop-nav {
+        display: inline-flex;
+      }
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .form-grid.cols-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .form-grid.cols-3 {
+        grid-template-columns: 1.4fr 1fr 1fr;
+      }
+    }
+
+    /* Print Summary Styles */
+    .print-only {
+      display: none;
+    }
+
+    @media print {
+      body { background: #FFF; color: #000; }
+      .topbar, .bottom-nav, .no-print, .toast, .modal-backdrop { display: none !important; }
+      .app-shell { padding-bottom: 0; }
+      .main { max-width: 100%; padding: 0; }
+      .print-only { display: block; }
+      .card { box-shadow: none; border: 1px solid #CCC; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l2.2 4.8 5.3.6-3.9 3.6 1 5.2L12 14.7 7.4 17.2l1-5.2L4.5 8.4l5.3-.6L12 3z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">عَوْن</div>
+            <div class="brand-sub">أدوات نافعة وفقرات وتذكيرات بلا إنترنت</div>
+          </div>
+        </div>
+
+        <nav class="desktop-nav" aria-label="التنقل الرئيسي">
+          <button class="nav-btn active" data-view="home">الرئيسية</button>
+          <button class="nav-btn" data-view="quran">التحفيظ</button>
+          <button class="nav-btn" data-view="vault">الأمانات والوصية</button>
+          <button class="nav-btn" data-view="guide">دليل المواقف</button>
+          <button class="nav-btn" data-view="reminders">التذكيرات</button>
+        </nav>
+
+        <div class="offline-pill" title="جميع البيانات تُحفظ على جهازك فقط">
+          <span class="offline-dot"></span>
+          <span>بلا إنترنت</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- VIEW 1: HOME -->
+      <section id="view-home" class="view active">
+        <div class="hero-card">
+          <p class="hero-hadith">«واللهُ في عَونِ العَبدِ ما كانَ العَبدُ في عَونِ أخيه»</p>
+          <p class="hero-desc">تطبيق واحد خفيف يعمل بالكامل دون إنترنت، ويحفظ بياناتك محلياً على جهازك فقط دون إعلانات أو حسابات.</p>
+        </div>
+
+        <div class="daily-card" id="daily-benefit-card">
+          <div class="daily-top">
+            <span class="badge badge-gold" id="daily-tag">فقرة اليوم</span>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-next-daily">فقرة أخرى</button>
+          </div>
+          <p class="daily-body" id="daily-text"></p>
+          <p class="daily-action" id="daily-action"></p>
+        </div>
+
+        <div class="grid-3">
+          <button class="card module-card" data-jump="quran">
+            <div class="module-head">
+              <div class="module-icon icon-green">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                </svg>
+              </div>
+              <span class="badge badge-green" id="home-quran-badge">0 جلسات</span>
+            </div>
+            <div>
+              <h2 class="card-title">مزامنة حلقات التحفيظ</h2>
+              <p class="card-sub">سجّل التسميع والمراجعة للطالب أو المعلم، وانقل السجل بين الهواتف برمز أو ملف خفيف دون إنترنت.</p>
+            </div>
+          </button>
+
+          <button class="card module-card" data-jump="vault">
+            <div class="module-head">
+              <div class="module-icon icon-gold">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2"/>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+              </div>
+              <span class="badge badge-gold" id="home-vault-badge">محمي بكلمة مرور</span>
+            </div>
+            <div>
+              <h2 class="card-title">صندوق الأمانات والوصية</h2>
+              <p class="card-sub">خزنة محلية مشفّرة لتوثيق الوصية الشرعية والديون والأمانات وجهات الاتصال الموثوقة مع طباعة مرتّبة.</p>
+            </div>
+          </button>
+
+          <button class="card module-card" data-jump="guide">
+            <div class="module-head">
+              <div class="module-icon icon-slate">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                  <line x1="12" y1="17" x2="12.01" y2="17"/>
+                </svg>
+              </div>
+              <span class="badge" id="home-guide-badge">4 مسارات عملية</span>
+            </div>
+            <div>
+              <h2 class="card-title">شجرة القرار للمواقف اليومية</h2>
+              <p class="card-sub">أجب على أسئلة قصيرة خطوة بخطوة لتصل إلى التصرف العملي الواضح في السهو والوضوء والديون والخلافات.</p>
+            </div>
+          </button>
+        </div>
+
+        <div class="card" style="margin-top: 16px;">
+          <h3 class="card-title" style="margin-bottom: 6px;">كيف تستفيد منه وتشاركه بلا إنترنت؟</h3>
+          <p class="card-sub">
+            كل قسم في التطبيق يحفظ بياناته داخل هاتفك مباشرةً ولا يتصل بأي خادم. يمكنك مشاركة نسخة التطبيق نفسها عبر البلوتوث أو ملف واحد خفيف، ومزامنة بيانات التحفيظ أو الأمانات عبر <strong>الرموز النصية</strong> أو <strong>ملفات النسخ الاحتياطي</strong>.
+          </p>
+        </div>
+      </section>
+
+      <!-- VIEW 2: QURAN SYNC -->
+      <section id="view-quran" class="view">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">مزامنة حلقات التحفيظ</h1>
+            <p class="section-sub">سجّل التقدم محلياً، وانقل التحديث بين الطالب والمعلم برمز نصي أو ملف دون إنترنت.</p>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-outline btn-sm" id="btn-export-quran-file">تصدير ملف</button>
+            <button class="btn btn-outline btn-sm" id="btn-import-quran-file">استيراد ملف</button>
+            <input type="file" id="quran-file-input" class="hidden-input" accept=".json,.txt" />
+          </div>
+        </div>
+
+        <div class="seg-tabs">
+          <button class="seg-btn active" data-quran-mode="student">وضع الطالب</button>
+          <button class="seg-btn" data-quran-mode="teacher">وضع المعلم</button>
+        </div>
+
+        <!-- Student Mode -->
+        <div id="quran-student-panel">
+          <div class="stats-row">
+            <div class="stat-box">
+              <div class="stat-num" id="st-sessions-count">0</div>
+              <div class="stat-label">جلسات مسجّلة</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num" id="st-mistakes-count">0</div>
+              <div class="stat-label">إجمالي التنبيهات</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num" id="st-last-surah">—</div>
+              <div class="stat-label">آخر سورة</div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h2 class="card-title" style="margin-bottom: 12px;">تسجيل جلسة جديدة</h2>
+              <form id="student-session-form" class="form-grid">
+                <div class="field">
+                  <label for="st-name">اسم الطالب</label>
+                  <input type="text" id="st-name" placeholder="مثال: أحمد محمد" required />
+                </div>
+                <div class="form-grid cols-3">
+                  <div class="field">
+                    <label for="st-surah">السورة</label>
+                    <input type="text" id="st-surah" placeholder="مثال: الملك" required />
+                  </div>
+                  <div class="field">
+                    <label for="st-from">من آية</label>
+                    <input type="number" id="st-from" min="1" value="1" required />
+                  </div>
+                  <div class="field">
+                    <label for="st-to">إلى آية</label>
+                    <input type="number" id="st-to" min="1" value="15" required />
+                  </div>
+                </div>
+                <div class="form-grid cols-2">
+                  <div class="field">
+                    <label for="st-type">نوع الجلسة</label>
+                    <select id="st-type">
+                      <option value="حفظ جديد">حفظ جديد</option>
+                      <option value="مراجعة قريبة">مراجعة قريبة</option>
+                      <option value="مراجعة بعيدة">مراجعة بعيدة</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="st-mistakes">عدد الأخطاء/التنبيهات</label>
+                    <input type="number" id="st-mistakes" min="0" value="0" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="st-notes">ملاحظة أو آية تحتاج تركيزاً</label>
+                  <textarea id="st-notes" placeholder="مثال: ضبط مد الآية 12 ومراجعة الربط بين الآيات..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">حفظ الجلسة</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <h2 class="card-title" style="margin-bottom: 6px;">إرسال السجل للمعلم (بلا إنترنت)</h2>
+              <p class="card-sub">ولّد رمزاً نصياً خفيفاً وأرسله للمعلم عبر البلوتوث أو الرسائل، أو احفظه كملف للمشاركة المباشرة.</p>
+              <div class="btn-row" style="margin-top: 12px;">
+                <button type="button" class="btn btn-gold" id="btn-gen-sync-code">توليد رمز المزامنة</button>
+                <button type="button" class="btn btn-soft" id="btn-copy-sync-code">نسخ الرمز</button>
+              </div>
+              <div id="sync-code-output" class="code-box" style="display:none;"></div>
+              <p class="card-sub" style="margin-top: 8px; font-size: 0.78rem;">ملاحظة: يحتوي الرمز على اسم الطالب وآخر 20 جلسة مسجّلة فقط ليبقى خفيفاً وسهل النسخ.</p>
+
+              <hr style="border:none; border-top:1px solid var(--border); margin: 16px 0;" />
+              <h3 class="card-title" style="font-size: 0.96rem; margin-bottom: 10px;">آخر جلساتك المسجّلة</h3>
+              <div id="student-sessions-list" class="list-stack"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Teacher Mode -->
+        <div id="quran-teacher-panel" style="display:none;">
+          <div class="grid-2">
+            <div class="card">
+              <h2 class="card-title" style="margin-bottom: 6px;">استيراد رمز مزامنة من طالب</h2>
+              <p class="card-sub" style="margin-bottom: 10px;">الصق الرمز الذي أرسله الطالب لتحديث ملفه وسجل حفظه وتنبيهاته تلقائياً على جهازك.</p>
+              <div class="field">
+                <label for="teacher-import-code">رمز المزامنة</label>
+                <textarea id="teacher-import-code" placeholder="الصق الرمز الذي يبدأ بـ AWNQ1: ..."></textarea>
+              </div>
+              <div class="btn-row" style="margin-top: 10px;">
+                <button type="button" class="btn btn-primary" id="btn-teacher-import">دمج وتحديث سجل الطالب</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2 class="card-title" style="margin-bottom: 6px;">ملخص الحلقة</h2>
+              <div class="stats-row" style="margin-top: 12px; margin-bottom: 0;">
+                <div class="stat-box">
+                  <div class="stat-num" id="tc-students-count">0</div>
+                  <div class="stat-label">عدد الطلاب</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-num" id="tc-total-sessions">0</div>
+                  <div class="stat-label">إجمالي الجلسات</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-num" id="tc-total-mistakes">0</div>
+                  <div class="stat-label">تنبيهات للمراجعة</div>
+                </div>
+              </div>
+              <p class="card-sub" style="margin-top: 12px; font-size: 0.82rem;">تظهر هنا أحدث الجلسات لكل طالب مع ملاحظاته، وتُحفظ محلياً حتى مع انقطاع الإنترنت لأشهر.</p>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top: 14px;">
+            <div class="section-header" style="margin-bottom: 10px;">
+              <h2 class="card-title">قائمة طلاب الحلقة</h2>
+              <input type="search" id="teacher-search" placeholder="ابحث باسم الطالب..." style="max-width: 240px; padding: 7px 10px;" />
+            </div>
+            <div id="teacher-students-list" class="list-stack"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: ENCRYPTED VAULT -->
+      <section id="view-vault" class="view">
+        <div class="section-header no-print">
+          <div>
+            <h1 class="section-title">صندوق الأمانات والوصية العائلي</h1>
+            <p class="section-sub">بياناتك تبقى مشفّرة ومحفوظة محلياً داخل جهازك فقط ولا تُرسل لأي جهة.</p>
+          </div>
+          <div class="btn-row" id="vault-top-actions" style="display:none;">
+            <button class="btn btn-outline btn-sm" id="btn-print-vault">طباعة / PDF</button>
+            <button class="btn btn-outline btn-sm" id="btn-export-vault">نسخة مشفّرة</button>
+            <button class="btn btn-outline btn-sm" id="btn-import-vault">استعادة نسخة</button>
+            <button class="btn btn-danger btn-sm" id="btn-lock-vault">قفل الخزنة</button>
+            <input type="file" id="vault-file-input" class="hidden-input" accept=".awn,.json,.txt" />
+          </div>
+        </div>
+
+        <!-- Lock Screen -->
+        <div id="vault-lock-screen" class="card lock-panel no-print">
+          <div class="lock-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+          </div>
+          <h2 class="card-title" id="lock-title">إنشاء كلمة مرور للخزنة</h2>
+          <p class="card-sub" id="lock-subtitle" style="margin-bottom: 14px;">اختر كلمة مرور أو رمزاً تتذكره جيداً. التشفير يتم محلياً على هاتفك، ولا يمكن استعادة البيانات عند نسيان كلمة المرور.</p>
+          <form id="vault-auth-form" class="form-grid">
+            <div class="field" style="text-align: right;">
+              <label for="vault-pass">كلمة المرور</label>
+              <input type="password" id="vault-pass" placeholder="أدخل 4 أحرف على الأقل" required minlength="4" />
+            </div>
+            <div class="field" id="vault-pass-confirm-wrap" style="text-align: right;">
+              <label for="vault-pass-confirm">تأكيد كلمة المرور</label>
+              <input type="password" id="vault-pass-confirm" placeholder="أعد كتابة كلمة المرور" minlength="4" />
+            </div>
+            <button type="submit" class="btn btn-primary" id="vault-auth-submit">حفظ وفتح الخزنة</button>
+          </form>
+        </div>
+
+        <!-- Unlocked Vault Content -->
+        <div id="vault-unlocked" style="display:none;">
+          <div class="seg-tabs no-print">
+            <button class="seg-btn active" data-vault-tab="debts">الديون والأمانات</button>
+            <button class="seg-btn" data-vault-tab="will">الوصية الشرعية</button>
+            <button class="seg-btn" data-vault-tab="contacts">الموثوقون والأوراق</button>
+          </div>
+
+          <!-- Printable Header -->
+          <div class="print-only" style="margin-bottom: 16px; border-bottom: 2px solid #1B5E4B; padding-bottom: 8px;">
+            <h1 style="margin:0; color:#1B5E4B;">وثيقة الأمانات والوصية العائلية</h1>
+            <p style="margin:4px 0 0; font-size:0.85rem; color:#444;">أُنشئت محلياً عبر تطبيق عَوْن دون إنترنت — تاريخ الطباعة: <span id="print-date"></span></p>
+          </div>
+
+          <!-- Debts Tab -->
+          <div id="vault-tab-debts" class="vault-tab">
+            <div class="stats-row">
+              <div class="stat-box">
+                <div class="stat-num" id="vd-owed-to-me">0</div>
+                <div class="stat-label">حقوق لي قائمة</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num" id="vd-i-owe">0</div>
+                <div class="stat-label">حقوق عليّ قائمة</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num" id="vd-amanah">0</div>
+                <div class="stat-label">أمانات محفوظة</div>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="card no-print">
+                <h2 class="card-title" style="margin-bottom: 12px;">إضافة قيد جديد</h2>
+                <form id="debt-form" class="form-grid">
+                  <div class="form-grid cols-2">
+                    <div class="field">
+                      <label for="debt-kind">نوع القيد</label>
+                      <select id="debt-kind">
+                        <option value="لي">دين لي على غيري</option>
+                        <option value="عليّ">دين عليّ لغيري</option>
+                        <option value="أمانة">أمانة محفوظة عندي</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="debt-person">اسم الشخص / الجهة</label>
+                      <input type="text" id="debt-person" placeholder="مثال: خالد العلي" required />
+                    </div>
+                  </div>
+                  <div class="form-grid cols-2">
+                    <div class="field">
+                      <label for="debt-amount">المبلغ أو وصف الأمانة</label>
+                      <input type="text" id="debt-amount" placeholder="مثال: 500 أو عقد أرض" required />
+                    </div>
+                    <div class="field">
+                      <label for="debt-date">تاريخ التوثيق / الاستحقاق</label>
+                      <input type="date" id="debt-date" />
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="debt-note">ملاحظات أو شهود</label>
+                    <input type="text" id="debt-note" placeholder="مثال: بشهادة فلان / أُعيد جزء منها..." />
+                  </div>
+                  <button type="submit" class="btn btn-primary">حفظ في الخزنة</button>
+                </form>
+              </div>
+
+              <div class="card">
+                <h2 class="card-title" style="margin-bottom: 10px;">السجل المحفوظ</h2>
+                <div id="debts-list" class="list-stack"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Will Tab -->
+          <div id="vault-tab-will" class="vault-tab" style="display:none;">
+            <div class="card">
+              <div class="section-header" style="margin-bottom: 10px;">
+                <h2 class="card-title">نص الوصية والتوصيات</h2>
+                <button type="button" class="btn btn-soft btn-sm no-print" id="btn-insert-will-template">إدراج قالب شرعي مبسّط</button>
+              </div>
+              <div class="field">
+                <label for="will-owner">اسم الموصي</label>
+                <input type="text" id="will-owner" placeholder="الاسم الكامل" />
+              </div>
+              <div class="field" style="margin-top: 10px;">
+                <label for="will-text">نص الوصية</label>
+                <textarea id="will-text" style="min-height: 220px;" placeholder="اكتب وصيتك وتوجيهاتك لأهلك هنا..."></textarea>
+              </div>
+              <div class="btn-row no-print" style="margin-top: 12px;">
+                <button type="button" class="btn btn-primary" id="btn-save-will">حفظ الوصية مشفّرة</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contacts & Docs Tab -->
+          <div id="vault-tab-contacts" class="vault-tab" style="display:none;">
+            <div class="grid-2">
+              <div class="card no-print">
+                <h2 class="card-title" style="margin-bottom: 12px;">إضافة شخص موثوق أو مكان وثيقة</h2>
+                <form id="contact-form" class="form-grid">
+                  <div class="field">
+                    <label for="ct-type">التصنيف</label>
+                    <select id="ct-type">
+                      <option value="شخص موثوق">شخص موثوق (أمين العائلة)</option>
+                      <option value="مكان مستند">مكان حفظ ورقة/مستند مهم</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="ct-title">الاسم / الوثيقة</label>
+                    <input type="text" id="ct-title" placeholder="مثال: عمي أبو عمر / سند المنزل" required />
+                  </div>
+                  <div class="field">
+                    <label for="ct-detail">رقم الهاتف أو مكان الحفظ</label>
+                    <input type="text" id="ct-detail" placeholder="مثال: رقم الهاتف أو الدرج الأعلى في..." required />
+                  </div>
+                  <button type="submit" class="btn btn-primary">إضافة</button>
+                </form>
+              </div>
+
+              <div class="card">
+                <h2 class="card-title" style="margin-bottom: 10px;">الموثوقون وأماكن الأوراق</h2>
+                <div id="contacts-list" class="list-stack"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: DECISION GUIDE -->
+      <section id="view-guide" class="view">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">شجرة القرار للمواقف اليومية</h1>
+            <p class="section-sub">اختر الموقف، وأجب على أسئلة قصيرة لتصل إلى الخلاصة العملية في أقل من دقيقة.</p>
+          </div>
+        </div>
+
+        <div id="guide-home">
+          <div class="grid-2">
+            <button class="card module-card" data-tree="sahw">
+              <div class="module-head">
+                <div class="module-icon icon-green">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/>
+                  </svg>
+                </div>
+                <span class="badge badge-green">الصلاة</span>
+              </div>
+              <div>
+                <h2 class="card-title">سهوت في الصلاة — ماذا أفعل؟</h2>
+                <p class="card-sub">زيادة، أو نقص ركعة أو تشهد، أو شك في العدد أثناء الصلاة.</p>
+              </div>
+            </button>
+
+            <button class="card module-card" data-tree="wudu">
+              <div class="module-head">
+                <div class="module-icon icon-slate">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                  </svg>
+                </div>
+                <span class="badge">الطهارة</span>
+              </div>
+              <div>
+                <h2 class="card-title">الشك أو النسيان في الوضوء</h2>
+                <p class="card-sub">هل انتقض وضوئي؟ نسيت غسل عضو؟ ما التصرف الصحيح الآن؟</p>
+              </div>
+            </button>
+
+            <button class="card module-card" data-tree="debt">
+              <div class="module-head">
+                <div class="module-icon icon-gold">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                    <line x1="16" y1="17" x2="8" y2="17"/>
+                  </svg>
+                </div>
+                <span class="badge badge-gold">المعاملات</span>
+              </div>
+              <div>
+                <h2 class="card-title">تعثّر دين أو خلاف مالي</h2>
+                <p class="card-sub">خطوات عملية وأخلاقية مع المعسر أو المماطل أو عند نسيان المقدار.</p>
+              </div>
+            </button>
+
+            <button class="card module-card" data-tree="conflict">
+              <div class="module-head">
+                <div class="module-icon icon-green">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                  </svg>
+                </div>
+                <span class="badge badge-green">الأسرة والجوار</span>
+              </div>
+              <div>
+                <h2 class="card-title">خلاف مع قريب أو جار</h2>
+                <p class="card-sub">ترتيب خطوات الإصلاح وحفظ الحقوق واللسان دون تصعيد.</p>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <div id="guide-wizard" class="card" style="display:none;">
+          <div class="section-header" style="margin-bottom: 10px;">
+            <span class="badge badge-green" id="wizard-category"></span>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-wizard-exit">العودة للقائمة</button>
+          </div>
+
+          <div class="progress-dots" id="wizard-dots"></div>
+
+          <div id="wizard-body"></div>
+
+          <div class="btn-row" style="margin-top: 16px;">
+            <button type="button" class="btn btn-outline btn-sm" id="btn-wizard-back">رجوع خطوة</button>
+            <button type="button" class="btn btn-soft btn-sm" id="btn-wizard-restart">إعادة من البداية</button>
+          </div>
+        </div>
+      </section>
+      <!-- VIEW 5: REMINDERS -->
+      <section id="view-reminders" class="view">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">التذكيرات المحلية</h1>
+            <p class="section-sub">نظّم تنبيهاتك لورد القرآن، وتفقّد الديون والأمانات، وأعمال الخير اليومية.</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-soft btn-sm" id="btn-test-notif">اختبار إشعار الآن</button>
+          </div>
+        </div>
+
+        <div class="note-box" style="margin-top:0; margin-bottom:16px;">
+          <strong>ملاحظة تقنية:</strong> داخل المتصفح تعمل الإشعارات والتنبيهات الصوتية أثناء فتح التطبيق. أما وصول الإشعارات <strong>والهاتف مقفل تماماً</strong> فيتفعّل تلقائياً بعد تحويل هذا التطبيق إلى ملف أندرويد <code>APK</code> باستخدام إضافة التنبيهات المحلية.
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h2 class="card-title" style="margin-bottom: 10px;">إضافة تذكير جديد</h2>
+            <div class="btn-row" style="margin-bottom: 12px;">
+              <button type="button" class="btn btn-outline btn-sm" data-rem-preset="ورد القرآن اليومي|07:00|يومي">ورد القرآن</button>
+              <button type="button" class="btn btn-outline btn-sm" data-rem-preset="تفقّد الأمانات والديون|20:00|شهري">تفقّد الديون</button>
+              <button type="button" class="btn btn-outline btn-sm" data-rem-preset="عمل صالح أو إعانة مسلم اليوم|16:00|يومي">إعانة أخيك</button>
+              <button type="button" class="btn btn-outline btn-sm" data-rem-preset="صلة رحم أو سؤال عن قريب|18:00|أسبوعي">صلة رحم</button>
+            </div>
+            <form id="reminder-form" class="form-grid">
+              <div class="field">
+                <label for="rem-title">عنوان التذكير</label>
+                <input type="text" id="rem-title" placeholder="مثال: مراجعة سورة الملك" required />
+              </div>
+              <div class="form-grid cols-2">
+                <div class="field">
+                  <label for="rem-time">الوقت</label>
+                  <input type="time" id="rem-time" value="08:00" required />
+                </div>
+                <div class="field">
+                  <label for="rem-repeat">التكرار</label>
+                  <select id="rem-repeat">
+                    <option value="يومي">يومي</option>
+                    <option value="أسبوعي">أسبوعي</option>
+                    <option value="شهري">شهري</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">حفظ التذكير</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="section-header" style="margin-bottom: 10px;">
+              <h2 class="card-title">تذكيراتك المحفوظة</h2>
+              <span class="badge badge-green" id="rem-active-badge">0 مفعّل</span>
+            </div>
+            <div id="reminders-list" class="list-stack"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Nav -->
+    <nav class="bottom-nav" aria-label="التنقل السفلي">
+      <button class="nav-btn active" data-view="home">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <span>الرئيسية</span>
+      </button>
+      <button class="nav-btn" data-view="quran">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>التحفيظ</span>
+      </button>
+      <button class="nav-btn" data-view="vault">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span>الأمانات</span>
+      </button>
+      <button class="nav-btn" data-view="guide">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span>المواقف</span>
+      </button>
+      <button class="nav-btn" data-view="reminders">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span>التذكيرات</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Confirm Modal -->
+  <div id="confirm-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3 class="modal-title" id="modal-title">تأكيد</h3>
+      <p class="modal-text" id="modal-text"></p>
+      <div class="btn-row" style="justify-content: flex-end;">
+        <button type="button" class="btn btn-outline btn-sm" id="modal-cancel">إلغاء</button>
+        <button type="button" class="btn btn-danger btn-sm" id="modal-ok">تأكيد</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* -------- Safe Storage Helpers -------- */
+      function lsGet(key, fallback) {
+        try {
+          var raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function lsSet(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function lsGetRaw(key) {
+        try {
+          return localStorage.getItem(key);
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function lsSetRaw(key, val) {
+        try {
+          localStorage.setItem(key, val);
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function showToast(msg) {
+        var el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(function () {
+          el.classList.remove("show");
+        }, 2500);
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            function () { showToast("تم النسخ بنجاح"); },
+            function () { fallbackCopy(text); }
+          );
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast("تم النسخ بنجاح");
+        } catch (e) {
+          showToast("انسخ النص يدوياً من المربع");
+        }
+        document.body.removeChild(ta);
+      }
+
+      function downloadFile(filename, content, mime) {
+        var blob = new Blob([content], { type: mime || "application/json;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      }
+
+      function esc(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function utf8ToB64(str) {
+        var bytes = new TextEncoder().encode(str);
+        var bin = "";
+        for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin);
+      }
+
+      function b64ToUtf8(b64) {
+        var bin = atob(b64);
+        var bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return new TextDecoder().decode(bytes);
+      }
+
+      function xorCipher(text, pass) {
+        var out = new Uint8Array(text.length);
+        for (var i = 0; i < text.length; i++) {
+          out[i] = text.charCodeAt(i) ^ pass.charCodeAt(i % pass.length);
+        }
+        var bin = "";
+        for (var j = 0; j < out.length; j++) bin += String.fromCharCode(out[j]);
+        return btoa(bin);
+      }
+
+      function xorDecipher(b64, pass) {
+        var bin = atob(b64);
+        var out = "";
+        for (var i = 0; i < bin.length; i++) {
+          out += String.fromCharCode(bin.charCodeAt(i) ^ pass.charCodeAt(i % pass.length));
+        }
+        return out;
+      }
+
+      function simpleHash(str) {
+        var h1 = 0xdeadbeef ^ str.length;
+        var h2 = 0x41c6ce57 ^ str.length;
+        for (var i = 0; i < str.length; i++) {
+          var ch = str.charCodeAt(i);
+          h1 = Math.imul(h1 ^ ch, 2654435761);
+          h2 = Math.imul(h2 ^ ch, 1597334677);
+        }
+        h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+        h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+        return (h2 >>> 0).toString(16).padStart(8, "0") + (h1 >>> 0).toString(16).padStart(8, "0");
+      }
+
+      /* -------- Confirm Modal -------- */
+      var pendingConfirm = null;
+      function openConfirm(title, text, onOk) {
+        document.getElementById("modal-title").textContent = title;
+        document.getElementById("modal-text").textContent = text;
+        pendingConfirm = onOk;
+        document.getElementById("confirm-modal").classList.add("open");
+      }
+      function closeConfirm() {
+        pendingConfirm = null;
+        document.getElementById("confirm-modal").classList.remove("open");
+      }
+      document.getElementById("modal-cancel").addEventListener("click", closeConfirm);
+      document.getElementById("modal-ok").addEventListener("click", function () {
+        if (pendingConfirm) pendingConfirm();
+        closeConfirm();
+      });
+
+      /* -------- Navigation -------- */
+      var navBtns = document.querySelectorAll(".nav-btn[data-view]");
+      var views = document.querySelectorAll(".view");
+
+      function switchView(viewId) {
+        views.forEach(function (v) { v.classList.remove("active"); });
+        var target = document.getElementById("view-" + viewId);
+        if (target) target.classList.add("active");
+        navBtns.forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-view") === viewId);
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      navBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          switchView(btn.getAttribute("data-view"));
+        });
+      });
+
+      document.querySelectorAll("[data-jump]").forEach(function (el) {
+        el.addEventListener("click", function () {
+          switchView(el.getAttribute("data-jump"));
+        });
+      });
+
+      /* =======================================================
+         MODULE 2: QURAN SYNC (OFFLINE)
+         ======================================================= */
+      var QURAN_KEY = "awn_quran_state_v1";
+      var quranState = lsGet(QURAN_KEY, {
+        studentName: "",
+        studentSessions: [
+          {
+            id: "demo-1",
+            date: new Date().toISOString().slice(0, 10),
+            surah: "الملك",
+            from: 1,
+            to: 14,
+            type: "حفظ جديد",
+            mistakes: 1,
+            notes: "مثال توضيحي — يمكنك حذفه أو تسجيل جلستك."
+          }
+        ],
+        students: [
+          {
+            name: "عمر الخطيب (مثال)",
+            updatedAt: new Date().toISOString().slice(0, 10),
+            sessions: [
+              { id: "ts-1", date: new Date().toISOString().slice(0, 10), surah: "النبأ", from: 1, to: 20, type: "مراجعة قريبة", mistakes: 2, notes: "ينتبه إلى أواخر الآيات" }
+            ]
+          }
+        ]
+      });
+
+      function saveQuran() {
+        lsSet(QURAN_KEY, quranState);
+        renderQuran();
+        updateHomeBadges();
+      }
+
+      function updateHomeBadges() {
+        var count = (quranState.studentSessions || []).length;
+        document.getElementById("home-quran-badge").textContent = count + (count === 1 ? " جلسة" : " جلسات");
+        var hasPass = !!lsGetRaw(VAULT_HASH_KEY);
+        document.getElementById("home-vault-badge").textContent = hasPass ? "مقفلة ومحميّة" : "جاهزة للإعداد";
+      }
+
+      function renderQuran() {
+        var stNameInput = document.getElementById("st-name");
+        if (quranState.studentName && !stNameInput.value) stNameInput.value = quranState.studentName;
+
+        var sessions = quranState.studentSessions || [];
+        var mistakes = sessions.reduce(function (sum, s) { return sum + (Number(s.mistakes) || 0); }, 0);
+        document.getElementById("st-sessions-count").textContent = sessions.length;
+        document.getElementById("st-mistakes-count").textContent = mistakes;
+        document.getElementById("st-last-surah").textContent = sessions.length ? sessions[0].surah : "—";
+
+        var stList = document.getElementById("student-sessions-list");
+        if (!sessions.length) {
+          stList.innerHTML = '<div class="empty-state">لا توجد جلسات مسجّلة بعد.</div>';
+        } else {
+          stList.innerHTML = sessions.map(function (s) {
+            return (
+              '<div class="item-row">' +
+                '<div class="item-main">' +
+                  '<div class="item-title">سورة ' + esc(s.surah) + ' (' + esc(s.from) + '–' + esc(s.to) + ')</div>' +
+                  '<p class="item-meta">' + esc(s.type) + ' • ' + esc(s.date) + ' • تنبيهات: ' + esc(s.mistakes) + '</p>' +
+                  (s.notes ? '<p class="item-meta" style="margin-top:3px; color:#3B4641;">' + esc(s.notes) + '</p>' : '') +
+                '</div>' +
+                '<button class="btn btn-danger btn-sm" data-del-session="' + esc(s.id) + '">حذف</button>' +
+              '</div>'
+            );
+          }).join("");
+        }
+
+        // Teacher summary
+        var students = quranState.students || [];
+        var totalSess = 0;
+        var totalMist = 0;
+        students.forEach(function (st) {
+          totalSess += (st.sessions || []).length;
+          (st.sessions || []).forEach(function (s) { totalMist += Number(s.mistakes) || 0; });
+        });
+        document.getElementById("tc-students-count").textContent = students.length;
+        document.getElementById("tc-total-sessions").textContent = totalSess;
+        document.getElementById("tc-total-mistakes").textContent = totalMist;
+
+        var query = (document.getElementById("teacher-search").value || "").trim().toLowerCase();
+        var filtered = students.filter(function (st) {
+          return !query || (st.name || "").toLowerCase().indexOf(query) !== -1;
+        });
+
+        var tcList = document.getElementById("teacher-students-list");
+        if (!filtered.length) {
+          tcList.innerHTML = '<div class="empty-state">لا يوجد طلاب مطابقون. استورد رمز مزامنة من الطالب ليظهر هنا.</div>';
+        } else {
+          tcList.innerHTML = filtered.map(function (st, idx) {
+            var latest = (st.sessions && st.sessions[0]) ? st.sessions[0] : null;
+            var mist = (st.sessions || []).reduce(function (a, b) { return a + (Number(b.mistakes) || 0); }, 0);
+            return (
+              '<div class="item-row">' +
+                '<div class="item-main">' +
+                  '<div class="item-title">' + esc(st.name) + '</div>' +
+                  '<p class="item-meta">عدد الجلسات: ' + (st.sessions || []).length + ' • إجمالي التنبيهات: ' + mist + ' • آخر تحديث: ' + esc(st.updatedAt || "") + '</p>' +
+                  (latest ? '<p class="item-meta" style="margin-top:3px; color:#1B5E4B;">آخر جلسة: سورة ' + esc(latest.surah) + ' (' + esc(latest.from) + '–' + esc(latest.to) + ') — ' + esc(latest.type) + (latest.notes ? ' | ' + esc(latest.notes) : '') + '</p>' : '') +
+                '</div>' +
+                '<button class="btn btn-danger btn-sm" data-del-student="' + esc(st.name) + '">إزالة</button>' +
+              '</div>'
+            );
+          }).join("");
+        }
+      }
+
+      document.querySelectorAll("[data-quran-mode]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var mode = btn.getAttribute("data-quran-mode");
+          document.querySelectorAll("[data-quran-mode]").forEach(function (b) {
+            b.classList.toggle("active", b === btn);
+          });
+          document.getElementById("quran-student-panel").style.display = mode === "student" ? "block" : "none";
+          document.getElementById("quran-teacher-panel").style.display = mode === "teacher" ? "block" : "none";
+        });
+      });
+
+      document.getElementById("student-session-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var name = document.getElementById("st-name").value.trim();
+        var surah = document.getElementById("st-surah").value.trim();
+        var from = Number(document.getElementById("st-from").value) || 1;
+        var to = Number(document.getElementById("st-to").value) || from;
+        var type = document.getElementById("st-type").value;
+        var mistakes = Number(document.getElementById("st-mistakes").value) || 0;
+        var notes = document.getElementById("st-notes").value.trim();
+
+        quranState.studentName = name;
+        quranState.studentSessions.unshift({
+          id: "s-" + Date.now(),
+          date: new Date().toISOString().slice(0, 10),
+          surah: surah,
+          from: from,
+          to: to < from ? from : to,
+          type: type,
+          mistakes: mistakes,
+          notes: notes
+        });
+        document.getElementById("st-surah").value = "";
+        document.getElementById("st-notes").value = "";
+        document.getElementById("st-mistakes").value = "0";
+        saveQuran();
+        showToast("تم حفظ الجلسة بنجاح");
+      });
+
+      document.getElementById("student-sessions-list").addEventListener("click", function (e) {
+        var id = e.target.getAttribute("data-del-session");
+        if (!id) return;
+        quranState.studentSessions = quranState.studentSessions.filter(function (s) { return s.id !== id; });
+        saveQuran();
+        showToast("حُذفت الجلسة");
+      });
+
+      document.getElementById("teacher-students-list").addEventListener("click", function (e) {
+        var nm = e.target.getAttribute("data-del-student");
+        if (!nm) return;
+        openConfirm("إزالة سجل طالب", "هل تريد إزالة سجل «" + nm + "» من جهاز المعلم؟", function () {
+          quranState.students = quranState.students.filter(function (st) { return st.name !== nm; });
+          saveQuran();
+          showToast("تمت إزالة السجل");
+        });
+      });
+
+      document.getElementById("teacher-search").addEventListener("input", renderQuran);
+
+      function buildSyncCode() {
+        var payload = {
+          name: (document.getElementById("st-name").value.trim() || quranState.studentName || "طالب غير مسمى"),
+          updatedAt: new Date().toISOString().slice(0, 10),
+          sessions: (quranState.studentSessions || []).slice(0, 20)
+        };
+        return "AWNQ1:" + utf8ToB64(JSON.stringify(payload));
+      }
+
+      document.getElementById("btn-gen-sync-code").addEventListener("click", function () {
+        var code = buildSyncCode();
+        var box = document.getElementById("sync-code-output");
+        box.textContent = code;
+        box.style.display = "block";
+        showToast("تم توليد رمز المزامنة");
+      });
+
+      document.getElementById("btn-copy-sync-code").addEventListener("click", function () {
+        var code = buildSyncCode();
+        var box = document.getElementById("sync-code-output");
+        box.textContent = code;
+        box.style.display = "block";
+        copyText(code);
+      });
+
+      document.getElementById("btn-teacher-import").addEventListener("click", function () {
+        var raw = document.getElementById("teacher-import-code").value.trim();
+        if (!raw || raw.indexOf("AWNQ1:") !== 0) {
+          showToast("الرمز غير صالح؛ تأكد أنه يبدأ بـ AWNQ1:");
+          return;
+        }
+        try {
+          var decoded = JSON.parse(b64ToUtf8(raw.slice(6)));
+          if (!decoded.name || !Array.isArray(decoded.sessions)) throw new Error("bad");
+          mergeStudentRecord(decoded);
+          document.getElementById("teacher-import-code").value = "";
+          showToast("تم تحديث سجل الطالب: " + decoded.name);
+        } catch (err) {
+          showToast("تعذرت قراءة الرمز؛ تأكد من نسخه كاملاً");
+        }
+      });
+
+      function mergeStudentRecord(rec) {
+        var idx = quranState.students.findIndex(function (s) { return s.name === rec.name; });
+        if (idx >= 0) {
+          var existing = quranState.students[idx].sessions || [];
+          var map = {};
+          existing.concat(rec.sessions).forEach(function (item) {
+            map[item.id || (item.date + item.surah + item.from)] = item;
+          });
+          quranState.students[idx].sessions = Object.keys(map).map(function (k) { return map[k]; })
+            .sort(function (a, b) { return (b.date || "").localeCompare(a.date || ""); });
+          quranState.students[idx].updatedAt = rec.updatedAt || new Date().toISOString().slice(0, 10);
+        } else {
+          quranState.students.unshift({
+            name: rec.name,
+            updatedAt: rec.updatedAt || new Date().toISOString().slice(0, 10),
+            sessions: rec.sessions
+          });
+        }
+        saveQuran();
+      }
+
+      document.getElementById("btn-export-quran-file").addEventListener("click", function () {
+        downloadFile("awn_quran_sync.json", JSON.stringify(quranState, null, 2), "application/json");
+        showToast("تم تصدير ملف التحفيظ");
+      });
+
+      document.getElementById("btn-import-quran-file").addEventListener("click", function () {
+        document.getElementById("quran-file-input").click();
+      });
+
+      document.getElementById("quran-file-input").addEventListener("change", function (e) {
+        var file = e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          try {
+            var data = JSON.parse(reader.result);
+            if (Array.isArray(data.students) || Array.isArray(data.studentSessions)) {
+              quranState = data;
+              saveQuran();
+              showToast("تم استيراد سجل التحفيظ بنجاح");
+            } else {
+              showToast("صيغة الملف غير مدعومة");
+            }
+          } catch (err) {
+            showToast("تعذرت قراءة الملف");
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+
+      /* =======================================================
+         MODULE 3: ENCRYPTED VAULT
+         ======================================================= */
+      var VAULT_HASH_KEY = "awn_vault_hash_v1";
+      var VAULT_DATA_KEY = "awn_vault_data_v1";
+      var currentVaultPass = null;
+      var vaultData = { debts: [], willOwner: "", willText: "", contacts: [] };
+
+      function refreshLockUI() {
+        var hasPass = !!lsGetRaw(VAULT_HASH_KEY);
+        var title = document.getElementById("lock-title");
+        var sub = document.getElementById("lock-subtitle");
+        var confirmWrap = document.getElementById("vault-pass-confirm-wrap");
+        var submit = document.getElementById("vault-auth-submit");
+        if (hasPass) {
+          title.textContent = "افتح صندوق الأمانات";
+          sub.textContent = "أدخل كلمة المرور لفك تشفير بياناتك المحفوظة محلياً على الجهاز.";
+          confirmWrap.style.display = "none";
+          submit.textContent = "فتح الخزنة";
+        } else {
+          title.textContent = "إنشاء كلمة مرور للخزنة";
+          sub.textContent = "اختر كلمة مرور تتذكرها جيداً؛ التشفير يتم على هاتفك فقط ولا يمكن استعادتها عند النسيان.";
+          confirmWrap.style.display = "flex";
+          submit.textContent = "إنشاء وفتح الخزنة";
+        }
+        updateHomeBadges();
+      }
+
+      function saveVault() {
+        if (!currentVaultPass) return;
+        var json = JSON.stringify(vaultData);
+        var enc = xorCipher(utf8ToB64(json), currentVaultPass);
+        lsSetRaw(VAULT_DATA_KEY, enc);
+        renderVault();
+      }
+
+      function loadVault(pass) {
+        var enc = lsGetRaw(VAULT_DATA_KEY);
+        if (!enc) {
+          vaultData = { debts: [], willOwner: "", willText: "", contacts: [] };
+          return true;
+        }
+        try {
+          var b64 = xorDecipher(enc, pass);
+          var parsed = JSON.parse(b64ToUtf8(b64));
+          vaultData = {
+            debts: Array.isArray(parsed.debts) ? parsed.debts : [],
+            willOwner: parsed.willOwner || "",
+            willText: parsed.willText || "",
+            contacts: Array.isArray(parsed.contacts) ? parsed.contacts : []
+          };
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      document.getElementById("vault-auth-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var pass = document.getElementById("vault-pass").value;
+        var confirmPass = document.getElementById("vault-pass-confirm").value;
+        var storedHash = lsGetRaw(VAULT_HASH_KEY);
+
+        if (!storedHash) {
+          if (pass !== confirmPass) {
+            showToast("كلمتا المرور غير متطابقتين");
+            return;
+          }
+          lsSetRaw(VAULT_HASH_KEY, simpleHash("awn_salt:" + pass));
+          currentVaultPass = pass;
+          vaultData = { debts: [], willOwner: "", willText: "", contacts: [] };
+          saveVault();
+          showUnlockedVault();
+          showToast("تم إنشاء الخزنة وحمايتها محلياً");
+        } else {
+          if (simpleHash("awn_salt:" + pass) !== storedHash) {
+            showToast("كلمة المرور غير صحيحة");
+            return;
+          }
+          currentVaultPass = pass;
+          if (!loadVault(pass)) {
+            showToast("تعذر فك التشفير");
+            currentVaultPass = null;
+            return;
+          }
+          showUnlockedVault();
+          showToast("تم فتح الخزنة");
+        }
+        document.getElementById("vault-pass").value = "";
+        document.getElementById("vault-pass-confirm").value = "";
+      });
+
+      function showUnlockedVault() {
+        document.getElementById("vault-lock-screen").style.display = "none";
+        document.getElementById("vault-unlocked").style.display = "block";
+        document.getElementById("vault-top-actions").style.display = "flex";
+        document.getElementById("print-date").textContent = new Date().toISOString().slice(0, 10);
+        renderVault();
+      }
+
+      document.getElementById("btn-lock-vault").addEventListener("click", function () {
+        currentVaultPass = null;
+        document.getElementById("vault-unlocked").style.display = "none";
+        document.getElementById("vault-top-actions").style.display = "none";
+        document.getElementById("vault-lock-screen").style.display = "block";
+        refreshLockUI();
+        showToast("تم قفل الخزنة");
+      });
+
+      document.querySelectorAll("[data-vault-tab]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var tab = btn.getAttribute("data-vault-tab");
+          document.querySelectorAll("[data-vault-tab]").forEach(function (b) {
+            b.classList.toggle("active", b === btn);
+          });
+          document.querySelectorAll(".vault-tab").forEach(function (panel) {
+            panel.style.display = panel.id === "vault-tab-" + tab ? "block" : "none";
+          });
+        });
+      });
+
+      function renderVault() {
+        var debts = vaultData.debts || [];
+        var cToMe = 0, cIOwe = 0, cAmanah = 0;
+        debts.forEach(function (d) {
+          if (d.done) return;
+          if (d.kind === "لي") cToMe++;
+          else if (d.kind === "عليّ") cIOwe++;
+          else cAmanah++;
+        });
+        document.getElementById("vd-owed-to-me").textContent = cToMe;
+        document.getElementById("vd-i-owe").textContent = cIOwe;
+        document.getElementById("vd-amanah").textContent = cAmanah;
+
+        var dList = document.getElementById("debts-list");
+        if (!debts.length) {
+          dList.innerHTML = '<div class="empty-state">لا توجد قيود محفوظة بعد.</div>';
+        } else {
+          dList.innerHTML = debts.map(function (d) {
+            var badgeClass = d.done ? "badge-green" : (d.kind === "عليّ" ? "badge-danger" : (d.kind === "لي" ? "badge-green" : "badge-gold"));
+            return (
+              '<div class="item-row" style="' + (d.done ? 'opacity:0.65;' : '') + '">' +
+                '<div class="item-main">' +
+                  '<div class="item-title">' +
+                    '<span class="badge ' + badgeClass + '" style="margin-left:6px;">' + esc(d.done ? "مكتمل/مسدّد" : d.kind) + '</span>' +
+                    esc(d.person) + ' — ' + esc(d.amount) +
+                  '</div>' +
+                  '<p class="item-meta">' + (d.date ? 'التاريخ: ' + esc(d.date) : '') + (d.note ? ' • ' + esc(d.note) : '') + '</p>' +
+                '</div>' +
+                '<div class="btn-row no-print">' +
+                  '<button class="btn btn-soft btn-sm" data-toggle-debt="' + esc(d.id) + '">' + (d.done ? "إعادة فتح" : "تم السداد") + '</button>' +
+                  '<button class="btn btn-danger btn-sm" data-del-debt="' + esc(d.id) + '">حذف</button>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join("");
+        }
+
+        document.getElementById("will-owner").value = vaultData.willOwner || "";
+        document.getElementById("will-text").value = vaultData.willText || "";
+
+        var contacts = vaultData.contacts || [];
+        var cList = document.getElementById("contacts-list");
+        if (!contacts.length) {
+          cList.innerHTML = '<div class="empty-state">لم تُضف أسماء موثوقة أو أماكن أوراق بعد.</div>';
+        } else {
+          cList.innerHTML = contacts.map(function (c) {
+            return (
+              '<div class="item-row">' +
+                '<div class="item-main">' +
+                  '<div class="item-title">' +
+                    '<span class="badge badge-gold" style="margin-left:6px;">' + esc(c.type) + '</span>' +
+                    esc(c.title) +
+                  '</div>' +
+                  '<p class="item-meta">' + esc(c.detail) + '</p>' +
+                '</div>' +
+                '<button class="btn btn-danger btn-sm no-print" data-del-contact="' + esc(c.id) + '">حذف</button>' +
+              '</div>'
+            );
+          }).join("");
+        }
+      }
+
+      document.getElementById("debt-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        vaultData.debts.unshift({
+          id: "d-" + Date.now(),
+          kind: document.getElementById("debt-kind").value,
+          person: document.getElementById("debt-person").value.trim(),
+          amount: document.getElementById("debt-amount").value.trim(),
+          date: document.getElementById("debt-date").value || new Date().toISOString().slice(0, 10),
+          note: document.getElementById("debt-note").value.trim(),
+          done: false
+        });
+        document.getElementById("debt-person").value = "";
+        document.getElementById("debt-amount").value = "";
+        document.getElementById("debt-note").value = "";
+        saveVault();
+        showToast("تم حفظ القيد مشفّراً");
+      });
+
+      document.getElementById("debts-list").addEventListener("click", function (e) {
+        var tid = e.target.getAttribute("data-toggle-debt");
+        var did = e.target.getAttribute("data-del-debt");
+        if (tid) {
+          vaultData.debts = vaultData.debts.map(function (d) {
+            return d.id === tid ? Object.assign({}, d, { done: !d.done }) : d;
+          });
+          saveVault();
+        } else if (did) {
+          vaultData.debts = vaultData.debts.filter(function (d) { return d.id !== did; });
+          saveVault();
+          showToast("تم حذف القيد");
+        }
+      });
+
+      document.getElementById("btn-insert-will-template").addEventListener("click", function () {
+        var tpl = "بسم الله الرحمن الرحيم\nالحمد لله رب العالمين، والصلاة والسلام على نبينا محمد.\n\nهذا ما أوصي به وأنا في كامل قواي العقلية:\n1. أوصي أهلي بتقوى الله، وصلة الرحم، والصبر عند المصيبة.\n2. أبادر بتسديد كل ما عليّ من ديون وحقوق مدوّنة في قسم (الديون والأمانات) قبل توزيع التركة.\n3. ردّ الأمانات المحفوظة عندي إلى أصحابها.\n4. توجيهات خاصة:\n- ";
+        document.getElementById("will-text").value = tpl;
+        showToast("أُدرج القالب — عدّله ثم اضغط حفظ");
+      });
+
+      document.getElementById("btn-save-will").addEventListener("click", function () {
+        vaultData.willOwner = document.getElementById("will-owner").value.trim();
+        vaultData.willText = document.getElementById("will-text").value;
+        saveVault();
+        showToast("تم حفظ الوصية مشفّرة");
+      });
+
+      document.getElementById("contact-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        vaultData.contacts.unshift({
+          id: "c-" + Date.now(),
+          type: document.getElementById("ct-type").value,
+          title: document.getElementById("ct-title").value.trim(),
+          detail: document.getElementById("ct-detail").value.trim()
+        });
+        document.getElementById("ct-title").value = "";
+        document.getElementById("ct-detail").value = "";
+        saveVault();
+        showToast("تم الحفظ");
+      });
+
+      document.getElementById("contacts-list").addEventListener("click", function (e) {
+        var cid = e.target.getAttribute("data-del-contact");
+        if (!cid) return;
+        vaultData.contacts = vaultData.contacts.filter(function (c) { return c.id !== cid; });
+        saveVault();
+        showToast("تم الحذف");
+      });
+
+      document.getElementById("btn-print-vault").addEventListener("click", function () {
+        document.querySelectorAll(".vault-tab").forEach(function (p) { p.style.display = "block"; });
+        window.print();
+        // Restore active tab after print dialog
+        var activeBtn = document.querySelector("[data-vault-tab].active");
+        if (activeBtn) {
+          var t = activeBtn.getAttribute("data-vault-tab");
+          document.querySelectorAll(".vault-tab").forEach(function (p) {
+            p.style.display = p.id === "vault-tab-" + t ? "block" : "none";
+          });
+        }
+      });
+
+      document.getElementById("btn-export-vault").addEventListener("click", function () {
+        var payload = {
+          app: "awn_vault_v1",
+          hash: lsGetRaw(VAULT_HASH_KEY),
+          data: lsGetRaw(VAULT_DATA_KEY)
+        };
+        downloadFile("awn_vault_backup.awn", JSON.stringify(payload), "application/json");
+        showToast("تم تنزيل النسخة المشفّرة");
+      });
+
+      document.getElementById("btn-import-vault").addEventListener("click", function () {
+        document.getElementById("vault-file-input").click();
+      });
+
+      document.getElementById("vault-file-input").addEventListener("change", function (e) {
+        var file = e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          try {
+            var parsed = JSON.parse(reader.result);
+            if (parsed.app !== "awn_vault_v1" || !parsed.hash || !parsed.data) throw new Error("bad");
+            lsSetRaw(VAULT_HASH_KEY, parsed.hash);
+            lsSetRaw(VAULT_DATA_KEY, parsed.data);
+            showToast("استُعيدت النسخة — أعد إدخال كلمة المرور لفتحها");
+            document.getElementById("btn-lock-vault").click();
+          } catch (err) {
+            showToast("ملف النسخة الاحتياطية غير صالح");
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+
+      /* =======================================================
+         MODULE 4: DECISION TREES
+         ======================================================= */
+      var TREES = {
+        sahw: {
+          title: "سهوت في الصلاة — ماذا أفعل؟",
+          start: "q1",
+          nodes: {
+            q1: {
+              q: "ما نوع الخطأ الذي حدث معك في الصلاة؟",
+              options: [
+                { label: "زيادة (مثلاً صليت ركعة خامسة أو ركعت مرتين)", next: "r_increase" },
+                { label: "نقص واجب (مثل نسيان التشهد الأول)", next: "q_tashahhud" },
+                { label: "نقص ركن (مثل نسيان ركوع أو سجدة)", next: "q_rukn" },
+                { label: "شك في عدد الركعات", next: "q_doubt" }
+              ]
+            },
+            q_tashahhud: {
+              q: "هل استتممت قائماً للركعة الثالثة قبل أن تتذكر؟",
+              options: [
+                { label: "لا، تذكرت قبل أن أعتدل قائماً", next: "r_tash_back" },
+                { label: "نعم، اعتدلت قائماً بالفعل", next: "r_tash_up" }
+              ]
+            },
+            q_rukn: {
+              q: "متى تذكرت الركن الذي نسيته؟",
+              options: [
+                { label: "قبل أن أصل لنفس الركن من الركعة التالية", next: "r_rukn_return" },
+                { label: "بعد أن وصلت لنفس الركن من الركعة التالية", next: "r_rukn_replace" }
+              ]
+            },
+            q_doubt: {
+              q: "عند الشك، هل غلب على ظنك عدد معيّن (ترجيح)؟",
+              options: [
+                { label: "نعم، يغلب على ظني أنها الثالثة مثلاً", next: "r_doubt_likely" },
+                { label: "لا، الشك متساوٍ ولا أرجّح أحدهما", next: "r_doubt_less" }
+              ]
+            },
+            r_increase: {
+              result: "تُتِمّ صلاتك ثم تسجد سجدتين للسهو بعد السلام.",
+              detail: "إذا تذكرت الزيادة أثناء الركعة الزائدة فاجلس فوراً وتشهد وسلّم، ثم اسجد سجدتي السهو بعد السلام."
+            },
+            r_tash_back: {
+              result: "ارجع للجلوس واقرأ التشهد الأول ثم أتمّ صلاتك.",
+              detail: "وإن كنت قد انتصبت في النهوض قبل الاستقرار، فالأحوط أن تسجد للسهو قبل السلام."
+            },
+            r_tash_up: {
+              result: "لا ترجع، وأكمل صلاتك ثم اسجد سجدتين للسهو قبل السلام.",
+              detail: "لأنك شرعت في ركن القيام، فسقط التشهد الأول وتجبره بسجدتي السهو قبل السلام."
+            },
+            r_rukn_return: {
+              result: "ارجع فوراً وأتِ بالركن الذي نسيته وما بعده، ثم اسجد للسهو.",
+              detail: "الركن لا يُجبر بسجود السهو وحده بل لا بد من الإتيان به."
+            },
+            r_rukn_replace: {
+              result: "الركعة السابقة لا تُحتسب، وتحلّ محلّها الركعة الحالية ثم تسجد للسهو.",
+              detail: "أتمّ بقية ركعاتك بناءً على ذلك ثم اسجد سجدتين للسهو."
+            },
+            r_doubt_likely: {
+              result: "ابنِ على ما غلب على ظنك، وأكمل صلاتك ثم اسجد للسهو بعد السلام.",
+              detail: "هذه هي الصورة الميسّرة عند وجود ترجيح واضح."
+            },
+            r_doubt_less: {
+              result: "ابنِ على الأقل (اليقين)، وأتمّ ما بقي، ثم اسجد للسهو قبل السلام.",
+              detail: "مثال: إذا ترددت بين 2 و3 بالتساوي، فاعتبرها 2 وأتمّ الباقي ثم اسجد قبل السلام."
+            }
+          }
+        },
+        wudu: {
+          title: "الشك أو النسيان في الوضوء",
+          start: "q1",
+          nodes: {
+            q1: {
+              q: "ما الحالة التي تواجهها الآن؟",
+              options: [
+                { label: "كنت متيقناً من الوضوء ثم شككت هل انتقض", next: "r_yaqin" },
+                { label: "نسيت غسل عضو (مثل المرفق أو القدم)", next: "q_member" },
+                { label: "أعاني من كثرة الشك والوسوسة في الوضوء", next: "r_waswasa" }
+              ]
+            },
+            q_member: {
+              q: "متى تذكرت العضو الذي نسيت غسله؟",
+              options: [
+                { label: "فوراً أو قبل أن تجفّ الأعضاء السابقة", next: "r_wash_rest" },
+                { label: "بعد مدة طويلة وجفّت الأعضاء", next: "r_redo" }
+              ]
+            },
+            r_yaqin: {
+              result: "وضوؤك صحيح ولا يلزمك إعادته.",
+              detail: "القاعدة الشرعية المقررة: اليقين لا يزول بالشك. ما لم تتيقن النقض بعلامة واضحة فأنت على طهارة."
+            },
+            r_wash_rest: {
+              result: "اغسل العضو المنسيّ وما بعده فقط بالترتيب.",
+              detail: "لا يلزم إعادة الوضوء كاملاً ما دامت الموالاة قائمة."
+            },
+            r_redo: {
+              result: "أعِد الوضوء من جديد، وإن كنت قد صليت فأعد الصلاة.",
+              detail: "لأن الترتيب والموالاة انقطعا بطول الفاصل الزمني."
+            },
+            r_waswasa: {
+              result: "أعرِض عن الشك ولا تعِد الوضوء.",
+              detail: "إذا تكرر الشك كثيراً، فلا يُلتفت إليه بل يُبنى على إتمام الوضوء وتُكمَل الصلاة مباشرة."
+            }
+          }
+        },
+        debt: {
+          title: "تعثّر دين أو خلاف مالي",
+          start: "q1",
+          nodes: {
+            q1: {
+              q: "ما موقعك من هذه المسألة؟",
+              options: [
+                { label: "لي دين عند شخص يتأخر في السداد", next: "q_creditor" },
+                { label: "عليّ دين ولا أستطيع سداده الآن", next: "r_debtor" },
+                { label: "نسينا المقدار الدقيق للدين", next: "r_unknown" }
+              ]
+            },
+            q_creditor: {
+              q: "هل تعرِف أنه معسر فعلاً أم قادر ومماطل؟",
+              options: [
+                { label: "معسر ولا يملك ما يسد به الآن", next: "r_insolvent" },
+                { label: "قادر على السداد لكنه يماطل", next: "r_delay" }
+              ]
+            },
+            r_insolvent: {
+              result: "أنظِره إلى ميسرة، وإن تنازلت عن بعضه أو كله فهو خير عظيم.",
+              detail: "وثّق المبلغ وتاريخ الإمهال الجديد بهدوء وحفظ للكرامة."
+            },
+            r_delay: {
+              result: "تذكيره برفق مع شهود أو توثيق، ثم إدخال مصلح قبل النزاع.",
+              detail: "ابدأ برسالة هادئة واضحة، وإن استمرت المماطلة استشر أهل العلم والقانون لاسترداد حقك بطريق سلمي ونظامي."
+            },
+            r_debtor: {
+              result: "بادر بالتواصل مع صاحب الحق بصراحة ولا تنقطع عنه.",
+              detail: "اقترح جدول تقسيط واقعياً ولو بقسط يسير شهرياً، فالصراحة والوفاء التدريجي يحفظان الثقة والبركة."
+            },
+            r_unknown: {
+              result: "اجلسا معاً مع وسيط أمين واتفقا على مبلغ وسط يرضي الطرفين.",
+              detail: "واكتبا الاتفاق فوراً في قسم الأمانات أو على ورقة بحضور شاهدين لحسم النزاع مستقبلاً."
+            }
+          }
+        },
+        conflict: {
+          title: "خلاف مع قريب أو جار",
+          start: "q1",
+          nodes: {
+            q1: {
+              q: "هل الخلاف لا يزال في بدايته ويمكن حله بالكلام الهادئ؟",
+              options: [
+                { label: "نعم، لكن النفوس مشحونة قليلاً", next: "r_calm" },
+                { label: "لا، تكرر الحديث من غير نتيجة", next: "r_mediator" }
+              ]
+            },
+            r_calm: {
+              result: "توقف عن الجدال لحظة الغضب، وابدأ بكلام ليّن بعد أن تهدأ النفوس.",
+              detail: "ركّز على المشكلة الواحدة فقط دون تذكير بأخطاء قديمة، ولا تجعل غيركما طرفاً في بداية الخلاف."
+            },
+            r_mediator: {
+              result: "اختَر شخصاً واحداً موثوقاً وعاقلاً يتفق الطرفان على احترامه للصلح.",
+              detail: "استمع لوجهة نظر الطرف الآخر كاملة، وحافظ على الصدق وعدم نقل الكلام الذي يفسد الود، فالإصلاح بين الناس من أعظم القربات."
+            }
+          }
+        }
+      };
+
+      var activeTreeKey = null;
+      var treeHistory = [];
+
+      function renderWizard() {
+        var tree = TREES[activeTreeKey];
+        if (!tree) return;
+        var currentId = treeHistory[treeHistory.length - 1];
+        var node = tree.nodes[currentId];
+        document.getElementById("wizard-category").textContent = tree.title;
+
+        // Progress dots
+        var dotsEl = document.getElementById("wizard-dots");
+        var total = Math.max(treeHistory.length, 3);
+        var dotsHtml = "";
+        for (var i = 0; i < total; i++) {
+          var cls = i < treeHistory.length - 1 ? "dot done" : (i === treeHistory.length - 1 ? "dot active" : "dot");
+          dotsHtml += '<span class="' + cls + '"></span>';
+        }
+        dotsEl.innerHTML = dotsHtml;
+
+        var body = document.getElementById("wizard-body");
+        if (node.result) {
+          body.innerHTML =
+            '<div class="result-box">' +
+              '<p class="result-title">' + esc(node.result) + '</p>' +
+              '<p style="margin:0; font-size:0.92rem; color:#1F2623;">' + esc(node.detail) + '</p>' +
+              '<div class="note-box">هذه خلاصة عملية مبسّطة للمواقف الشائعة. في الحالات الخاصة أو المتشعبة، اسأل عالماً أو مفتياً موثوقاً في منطقتك.</div>' +
+            '</div>';
+        } else {
+          body.innerHTML =
+            '<h2 class="card-title" style="margin-bottom: 12px; font-size:1.1rem;">' + esc(node.q) + '</h2>' +
+            '<div class="list-stack">' +
+              node.options.map(function (opt, idx) {
+                return (
+                  '<button type="button" class="option-btn" data-next="' + esc(opt.next) + '">' +
+                    '<span>' + esc(opt.label) + '</span>' +
+                    '<span aria-hidden="true">←</span>' +
+                  '</button>'
+                );
+              }).join("") +
+            '</div>';
+        }
+
+        document.getElementById("btn-wizard-back").disabled = treeHistory.length <= 1;
+      }
+
+      document.querySelectorAll("[data-tree]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activeTreeKey = btn.getAttribute("data-tree");
+          treeHistory = [TREES[activeTreeKey].start];
+          document.getElementById("guide-home").style.display = "none";
+          document.getElementById("guide-wizard").style.display = "block";
+          renderWizard();
+        });
+      });
+
+      document.getElementById("wizard-body").addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-next]");
+        if (!btn) return;
+        treeHistory.push(btn.getAttribute("data-next"));
+        renderWizard();
+      });
+
+      document.getElementById("btn-wizard-back").addEventListener("click", function () {
+        if (treeHistory.length > 1) {
+          treeHistory.pop();
+          renderWizard();
+        }
+      });
+
+      document.getElementById("btn-wizard-restart").addEventListener("click", function () {
+        if (!activeTreeKey) return;
+        treeHistory = [TREES[activeTreeKey].start];
+        renderWizard();
+      });
+
+      document.getElementById("btn-wizard-exit").addEventListener("click", function () {
+        activeTreeKey = null;
+        treeHistory = [];
+        document.getElementById("guide-wizard").style.display = "none";
+        document.getElementById("guide-home").style.display = "block";
+      });
+
+      /* =======================================================
+         DAILY BENEFITS (فقرات يومية نافعة)
+         ======================================================= */
+      var DAILY_ITEMS = [
+        {
+          tag: "إعانة أخيك",
+          text: "أبسط أبواب الخير لا تحتاج مالاً: كلمة طيبة تجبر قلباً مكسوراً، أو دلالة شخص على خدمة نافعة، أو قضاء مشوار يسير عن كبير سن.",
+          action: "خطوة اليوم: اسأل شخصاً تعرفه إن كان يحتاج مساعدة صغيرة تستطيع تقديمها."
+        },
+        {
+          tag: "سنة مهجورة",
+          text: "إفشاء السلام على من عرفت ومن لم تعرف يزرع الطمأنينة والمودة في المجتمع، ويمسح الجفاء بين الجيران.",
+          action: "خطوة اليوم: بادر بالسلام بابتسامة صادقة على أول ثلاثة أشخاص تقابلهم."
+        },
+        {
+          tag: "حفظ الأمانة",
+          text: "تدوين الحقوق والديون يحفظ المودة بين الأصدقاء والأقارب ويمنع النزاع إذا طال الزمن أو نسي أحد الطرفين.",
+          action: "خطوة اليوم: راجع قسم الأمانات وتأكد من تدوين أي حق لك أو عليك."
+        },
+        {
+          tag: "القرآن الكريم",
+          text: "قليل دائم خير من كثير منقطع؛ خمس آيات تتدبرها كل يوم وتعمل بها تترك أثراً أعمق من قراءة سريعة منقطعة.",
+          action: "خطوة اليوم: خصّص عشر دقائق هادئة لتلاوة ومراجعة ما تحفظ."
+        },
+        {
+          tag: "أدب الخلاف",
+          text: "الصمت لحظة الغضب ليس ضعفاً، بل هو حفظ للسان وكرامة للنفس، ويمنع كلمةً قد تندم عليها شهوراً.",
+          action: "خطوة اليوم: إن أثارك موقف اليوم، تمهّل عشر ثوانٍ قبل أن ترد."
+        },
+        {
+          tag: "صلة الرحم",
+          text: "رسالة قصيرة أو اتصال صادق للاطمئنان على قريب قد تكون سبباً في سعة الرزق وبركة العمر.",
+          action: "خطوة اليوم: تواصل مع قريب لم تتحدث معه منذ أسبوع أو أكثر."
+        },
+        {
+          tag: "التعليم والنفع",
+          text: "تعليم غيرك مهارة صغيرة تجيدها — ولو استخدام ميزة في الهاتف — صدقة جارية يبقى أثرها معك.",
+          action: "خطوة اليوم: شارك فائدة عملية تعلمتها مع أخ أو صديق."
+        }
+      ];
+
+      var dailyIndex = new Date().getDate() % DAILY_ITEMS.length;
+      function renderDaily() {
+        var item = DAILY_ITEMS[dailyIndex];
+        document.getElementById("daily-tag").textContent = "فقرة اليوم • " + item.tag;
+        document.getElementById("daily-text").textContent = item.text;
+        document.getElementById("daily-action").textContent = item.action;
+      }
+      document.getElementById("btn-next-daily").addEventListener("click", function () {
+        dailyIndex = (dailyIndex + 1) % DAILY_ITEMS.length;
+        renderDaily();
+      });
+
+      /* =======================================================
+         MODULE 5: LOCAL REMINDERS
+         ======================================================= */
+      var REM_KEY = "awn_reminders_v1";
+      var reminders = lsGet(REM_KEY, [
+        { id: "r-1", title: "ورد القرآن والمراجعة", time: "07:00", repeat: "يومي", enabled: true },
+        { id: "r-2", title: "تفقّد الديون والأمانات", time: "20:00", repeat: "شهري", enabled: true }
+      ]);
+      var lastFiredMinute = "";
+
+      function saveReminders() {
+        lsSet(REM_KEY, reminders);
+        renderReminders();
+      }
+
+      function renderReminders() {
+        var activeCount = reminders.filter(function (r) { return r.enabled; }).length;
+        document.getElementById("rem-active-badge").textContent = activeCount + " مفعّل";
+        var list = document.getElementById("reminders-list");
+        if (!reminders.length) {
+          list.innerHTML = '<div class="empty-state">لا توجد تذكيرات بعد. أضف تذكيراً أو اختر أحد القوالب السريعة.</div>';
+          return;
+        }
+        list.innerHTML = reminders.map(function (r) {
+          return (
+            '<div class="item-row" style="align-items:center;">' +
+              '<div class="item-main">' +
+                '<div class="item-title">' + esc(r.title) + '</div>' +
+                '<p class="item-meta">الوقت: ' + esc(r.time) + ' • التكرار: ' + esc(r.repeat) + '</p>' +
+              '</div>' +
+              '<div class="btn-row">' +
+                '<label class="switch" title="تفعيل أو إيقاف التذكير">' +
+                  '<input type="checkbox" data-toggle-rem="' + esc(r.id) + '" ' + (r.enabled ? "checked" : "") + ' />' +
+                  '<span class="slider"></span>' +
+                '</label>' +
+                '<button class="btn btn-danger btn-sm" data-del-rem="' + esc(r.id) + '">حذف</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join("");
+      }
+
+      function playGentleChime() {
+        try {
+          var Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          var ctx = new Ctx();
+          var osc = ctx.createOscillator();
+          var gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(528, ctx.currentTime);
+          gain.gain.setValueAtTime(0.08, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.5);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.55);
+        } catch (e) {}
+      }
+
+      function fireNotification(title, body) {
+        playGentleChime();
+        showToast("تذكير: " + title);
+        try {
+          if ("Notification" in window && Notification.permission === "granted") {
+            new Notification(title, { body: body || "تذكير من تطبيق عَوْن" });
+          }
+        } catch (e) {}
+      }
+
+      document.getElementById("btn-test-notif").addEventListener("click", function () {
+        if ("Notification" in window && Notification.permission === "default") {
+          try {
+            Notification.requestPermission().then(function () {
+              fireNotification("عَوْن — تذكير تجريبي", "«والله في عون العبد ما كان العبد في عون أخيه»");
+            });
+            return;
+          } catch (e) {}
+        }
+        fireNotification("عَوْن — تذكير تجريبي", "«والله في عون العبد ما كان العبد في عون أخيه»");
+      });
+
+      document.querySelectorAll("[data-rem-preset]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var parts = btn.getAttribute("data-rem-preset").split("|");
+          document.getElementById("rem-title").value = parts[0];
+          document.getElementById("rem-time").value = parts[1];
+          document.getElementById("rem-repeat").value = parts[2];
+        });
+      });
+
+      document.getElementById("reminder-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var title = document.getElementById("rem-title").value.trim();
+        var time = document.getElementById("rem-time").value || "08:00";
+        var repeat = document.getElementById("rem-repeat").value;
+        reminders.unshift({
+          id: "r-" + Date.now(),
+          title: title,
+          time: time,
+          repeat: repeat,
+          enabled: true
+        });
+        document.getElementById("rem-title").value = "";
+        saveReminders();
+        showToast("تم حفظ التذكير");
+      });
+
+      document.getElementById("reminders-list").addEventListener("change", function (e) {
+        var id = e.target.getAttribute("data-toggle-rem");
+        if (!id) return;
+        reminders = reminders.map(function (r) {
+          return r.id === id ? Object.assign({}, r, { enabled: e.target.checked }) : r;
+        });
+        saveReminders();
+      });
+
+      document.getElementById("reminders-list").addEventListener("click", function (e) {
+        var id = e.target.getAttribute("data-del-rem");
+        if (!id) return;
+        reminders = reminders.filter(function (r) { return r.id !== id; });
+        saveReminders();
+        showToast("حُذف التذكير");
+      });
+
+      // Check reminders once every 20s while app is open
+      setInterval(function () {
+        var now = new Date();
+        var hh = String(now.getHours()).padStart(2, "0");
+        var mm = String(now.getMinutes()).padStart(2, "0");
+        var key = now.toISOString().slice(0, 10) + " " + hh + ":" + mm;
+        if (key === lastFiredMinute) return;
+        var currentHHMM = hh + ":" + mm;
+        reminders.forEach(function (r) {
+          if (r.enabled && r.time === currentHHMM) {
+            lastFiredMinute = key;
+            fireNotification(r.title, "حان موعد التذكير (" + r.repeat + ")");
+          }
+        });
+      }, 20000);
+
+      /* -------- Initial Render -------- */
+      renderDaily();
+      renderReminders();
+      renderQuran();
+      refreshLockUI();
+    })();
+  </script>
+</body>
+</html>
